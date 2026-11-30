@@ -4,6 +4,95 @@
 @section('meta_description', 'View BEM Transport pass types and prices.')
 
 @section('content')
+    <style>
+        .fees-list {
+            background: #fff;
+            padding: 4rem 1rem;
+        }
+
+        .fees-list__container {
+            width: 100%;
+            max-width: 64rem;
+            margin: 0 auto;
+        }
+
+        .fees-list__header {
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .fees-list__eyebrow {
+            color: #184b89;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .fees-list__title {
+            margin-top: 0.5rem;
+            color: #0f172a;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .fees-list__item {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1.75rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .fees-list__details {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .fees-list__name,
+        .fees-list__price {
+            color: #0f172a;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .fees-list__duration {
+            margin-top: 0.25rem;
+            color: #184b89;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .fees-list__description {
+            max-width: 42rem;
+            margin-top: 0.75rem;
+            color: #475569;
+            line-height: 1.75;
+            white-space: pre-line;
+        }
+
+        .fees-list__empty {
+            padding: 2.5rem 0;
+            color: #475569;
+        }
+
+        @media (min-width: 640px) {
+            .fees-list {
+                padding: 5rem 1.5rem;
+            }
+
+            .fees-list__item {
+                flex-direction: row;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 2rem;
+            }
+
+            .fees-list__price {
+                flex-shrink: 0;
+            }
+        }
+    </style>
+
     <section class="bg-brand-900 pt-16">
         <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
             <p class="text-sm font-semibold uppercase text-accent-400">BEM Transport</p>
@@ -13,28 +102,28 @@
         </div>
     </section>
 
-    <section class="bg-white py-16 sm:py-20">
-        <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-6">
+    <section class="fees-list">
+        <div class="fees-list__container">
+            <div class="fees-list__header">
                 <div>
-                    <p class="text-sm font-semibold uppercase text-brand-700">Travel passes</p>
-                    <h2 class="mt-2 text-2xl font-bold text-slate-900">Available pass types</h2>
+                    <p class="fees-list__eyebrow">Travel passes</p>
+                    <h2 class="fees-list__title">Available pass types</h2>
                 </div>
             </div>
 
             @forelse ($passTypes as $passType)
-                <article class="flex flex-col gap-4 border-b border-slate-200 py-7 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
-                    <div class="min-w-0">
-                        <h3 class="break-words text-xl font-semibold text-slate-900">{{ $passType->name }}</h3>
-                        <p class="mt-1 text-sm font-medium text-brand-700">{{ $passType->duration_hours }} {{ $passType->duration_hours === 1 ? 'hour' : 'hours' }}</p>
+                <article class="fees-list__item">
+                    <div class="fees-list__details">
+                        <h3 class="fees-list__name">{{ $passType->name }}</h3>
+                        <p class="fees-list__duration">{{ $passType->duration_hours }} {{ $passType->duration_hours === 1 ? 'hour' : 'hours' }}</p>
                         @if ($passType->description)
-                            <p class="mt-3 max-w-2xl whitespace-pre-line break-words leading-7 text-slate-600">{{ $passType->description }}</p>
+                            <p class="fees-list__description">{{ $passType->description }}</p>
                         @endif
                     </div>
-                    <p class="shrink-0 text-xl font-bold text-slate-900">{{ $passType->currency }} {{ number_format((float) $passType->price, 2) }}</p>
+                    <p class="fees-list__price">{{ $passType->currency }} {{ number_format((float) $passType->price, 2) }}</p>
                 </article>
             @empty
-                <p class="py-10 text-slate-600">There are no pass types available at the moment.</p>
+                <p class="fees-list__empty">There are no pass types available at the moment.</p>
             @endforelse
         </div>
     </section>
