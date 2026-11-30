@@ -13,7 +13,17 @@
         <div class="hidden items-center gap-8 md:flex">
             <a href="{{ route('home') }}" class="text-sm font-medium transition-colors hover:text-brand-700 {{ request()->routeIs('home') ? 'text-brand-700' : 'text-slate-600' }}">Home</a>
             <a href="{{ route('about') }}" class="text-sm font-medium transition-colors hover:text-brand-700 {{ request()->routeIs('about') ? 'text-brand-700' : 'text-slate-600' }}">About</a>
-            <a href="{{ route('services') }}" class="text-sm font-medium transition-colors hover:text-brand-700 {{ request()->routeIs('services') ? 'text-brand-700' : 'text-slate-600' }}">Services</a>
+            <details class="group relative">
+                <summary class="flex cursor-pointer list-none items-center gap-1 text-sm font-medium transition-colors hover:text-brand-700 {{ request()->routeIs('services', 'fees') ? 'text-brand-700' : 'text-slate-600' }}">
+                    Travel <span aria-hidden="true" class="text-xs transition-transform group-open:rotate-180">&#9662;</span>
+                </summary>
+                <div class="absolute right-0 top-full z-50 w-48 pt-3">
+                    <div class="rounded-lg border border-slate-200 bg-white p-2 shadow-lg">
+                        <a href="{{ route('services') }}" class="block rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-brand-50 hover:text-brand-700" @if(request()->routeIs('services')) aria-current="page" @endif>Our Services</a>
+                        <a href="{{ route('fees') }}" class="block rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-brand-50 hover:text-brand-700" @if(request()->routeIs('fees')) aria-current="page" @endif>Fees</a>
+                    </div>
+                </div>
+            </details>
             <a href="{{ route('services') }}#routes" class="rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-800">View Routes</a>
             <a href="{{ backpack_url('login') }}" class="rounded-full border border-brand-700 px-5 py-2.5 text-sm font-semibold text-brand-700 transition hover:bg-brand-50">Staff Portal</a>
         </div>
@@ -34,7 +44,15 @@
         <div class="space-y-1 px-4 py-4">
             <a href="{{ route('home') }}" class="block rounded-lg px-3 py-2 text-base font-medium {{ request()->routeIs('home') ? 'bg-brand-50 text-brand-700' : 'text-slate-700 hover:bg-slate-50' }}">Home</a>
             <a href="{{ route('about') }}" class="block rounded-lg px-3 py-2 text-base font-medium {{ request()->routeIs('about') ? 'bg-brand-50 text-brand-700' : 'text-slate-700 hover:bg-slate-50' }}">About</a>
-            <a href="{{ route('services') }}" class="block rounded-lg px-3 py-2 text-base font-medium {{ request()->routeIs('services') ? 'bg-brand-50 text-brand-700' : 'text-slate-700 hover:bg-slate-50' }}">Services</a>
+            <details class="group" @if(request()->routeIs('services', 'fees')) open @endif>
+                <summary class="flex cursor-pointer list-none items-center justify-between rounded-lg px-3 py-2 text-base font-medium {{ request()->routeIs('services', 'fees') ? 'bg-brand-50 text-brand-700' : 'text-slate-700 hover:bg-slate-50' }}">
+                    Travel <span aria-hidden="true" class="text-xs transition-transform group-open:rotate-180">&#9662;</span>
+                </summary>
+                <div class="ml-3 border-l border-slate-200 py-1 pl-3">
+                    <a href="{{ route('services') }}" class="block rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-50" @if(request()->routeIs('services')) aria-current="page" @endif>Our Services</a>
+                    <a href="{{ route('fees') }}" class="block rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-50" @if(request()->routeIs('fees')) aria-current="page" @endif>Fees</a>
+                </div>
+            </details>
             <a href="{{ route('services') }}#routes" class="mt-2 block rounded-lg bg-brand-700 px-3 py-2 text-center text-base font-semibold text-white">View Routes</a>
             <a href="{{ backpack_url('login') }}" class="mt-2 block rounded-lg border border-brand-700 px-3 py-2 text-center text-base font-semibold text-brand-700">Staff Portal</a>
         </div>

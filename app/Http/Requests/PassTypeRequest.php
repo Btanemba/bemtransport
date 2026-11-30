@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class PassTypeRequest extends FormRequest
 {
@@ -25,7 +26,13 @@ class PassTypeRequest extends FormRequest
     public function rules()
     {
         return [
-            // 'name' => 'required|min:5|max:255'
+            'name' => ['required', 'string', 'max:100'],
+            'code' => ['required', 'string', 'max:50', Rule::unique('pass_types', 'code')->ignore($this->route('id'))],
+            'price' => ['required', 'numeric', 'decimal:0,2', 'min:0', 'max:99999999.99'],
+            'currency' => ['required', 'string', 'size:3', 'regex:/^[A-Z]{3}$/'],
+            'duration_hours' => ['required', 'integer', 'min:1', 'max:4294967295'],
+            'description' => ['nullable', 'string'],
+            'is_active' => ['required', 'boolean'],
         ];
     }
 

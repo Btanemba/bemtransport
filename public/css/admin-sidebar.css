@@ -1,0 +1,85 @@
+.navbar-vertical {
+    --bem-sidebar-background: #f9fbfa;
+    --bem-sidebar-text: #344340;
+    --bem-sidebar-muted: #637572;
+    --bem-sidebar-border: #dce5e2;
+    --bem-sidebar-hover: #edf4f1;
+    --bem-sidebar-active: #dcefe7;
+    --bem-sidebar-accent: #25186c;
+    background: var(--bem-sidebar-background) !important;
+    border-right: 1px solid var(--bem-sidebar-border);
+}
+
+[data-bs-theme="dark"] .navbar-vertical {
+    --bem-sidebar-background: #1d2725;
+    --bem-sidebar-text: #e4ede9;
+    --bem-sidebar-muted: #adbfba;
+    --bem-sidebar-border: #364743;
+    --bem-sidebar-hover: #293b35;
+    --bem-sidebar-active: #305348;
+    --bem-sidebar-accent: #a4e0c5;
+}
+
+.navbar-vertical .navbar-brand a {
+    color: var(--bem-sidebar-text);
+    font-weight: 700;
+}
+
+.navbar-vertical .navbar-nav .nav-link {
+    color: var(--bem-sidebar-text);
+    border-radius: 6px;
+    min-height: 42px;
+    padding: 10px 12px;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.navbar-vertical .navbar-nav .nav-link:hover,
+.navbar-vertical .navbar-nav .nav-link:focus-visible {
+    color: var(--bem-sidebar-accent);
+    background: var(--bem-sidebar-hover);
+}
+
+.navbar-vertical .navbar-nav .nav-link.active,
+.navbar-vertical .navbar-nav .nav-link.active:hover {
+    color: var(--bem-sidebar-accent);
+    background: var(--bem-sidebar-active);
+    font-weight: 600;
+}
+
+.navbar-vertical .navbar-nav .nav-icon {
+    color: var(--bem-sidebar-muted);
+    font-size: 1.15rem;
+}
+
+.navbar-vertical .navbar-nav .nav-link.active .nav-icon,
+.navbar-vertical .navbar-nav .nav-link:hover .nav-icon {
+    color: var(--bem-sidebar-accent);
+}
+
+.navbar-vertical .bem-sidebar-logout {
+    border-top: 1px solid var(--bem-sidebar-border);
+    border-radius: 0 0 6px 6px;
+    color: #b64141;
+}
+
+[data-bs-theme="dark"] .navbar-vertical .bem-sidebar-logout {
+    color: #ffaaa4;
+}
+
+@media (min-width: 992px) {
+    .navbar-vertical .navbar-brand {
+        align-self: stretch !important;
+        padding: 1.25rem 1rem 0.75rem;
+        text-align: left;
+    }
+
+    .navbar-vertical .navbar-nav {
+        gap: 4px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navbar-vertical .navbar-nav .nav-link {
+        transition: none;
+    }
+}

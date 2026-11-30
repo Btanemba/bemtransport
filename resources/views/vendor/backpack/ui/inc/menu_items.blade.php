@@ -5,4 +5,4 @@
 <x-backpack::menu-item title="People" icon="las la-user" :link="backpack_url('person')" />
 
 
-<x-backpack::menu-item title="Pass types" icon="la la-question" :link="backpack_url('pass-type')" />
+<x-backpack::menu-item title="Pass types" icon="las la-ticket-alt" :link="backpack_url('pass-type')" />
