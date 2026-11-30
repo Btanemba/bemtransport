@@ -59,7 +59,7 @@ return [
     // Set this to true if you would like to enable email verification for your user model.
     // Make sure your user model implements the MustVerifyEmail contract and your database
     // table contains the `email_verified_at` column.
-    'setup_email_verification_routes' => false,
+    'setup_email_verification_routes' => true,
 
     // When email verification is enabled, automatically add the Verified middleware to Backpack routes?
     // Set false if you want to use your own Verified middleware in `middleware_class`.

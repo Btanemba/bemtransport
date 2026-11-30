@@ -1,182 +1,23 @@
 {
-    "https://cdn.datatables.net/2.1.8/js/dataTables.min.js": {
-        "asset_name": "https://cdn.datatables.net/2.1.8/js/dataTables.min.js",
-        "asset_path": "https://cdn.datatables.net/2.1.8/js/dataTables.min.js",
-        "asset_disk_path": "basset/cdn.datatables.net/2.1.8/js/dataTables.min.js",
+    "https://cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/css/tabler.min.css": {
+        "asset_name": "https://cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/css/tabler.min.css",
+        "asset_path": "https://cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/css/tabler.min.css",
+        "asset_disk_path": "basset/cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/css/tabler.min.css",
+        "asset_attributes": {
+            "integrity": "sha256-fvdQvRBUamldCxJ2etgEi9jz7F3n2u+xBn+dDao9HJo=",
+            "crossorigin": "anonymous"
+        }
+    },
+    "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/theme-tabler/resources/assets/css/style.css": {
+        "asset_name": "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/theme-tabler/resources/assets/css/style.css",
+        "asset_path": "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/theme-tabler/resources/assets/css/style.css",
+        "asset_disk_path": "basset/vendor/backpack/theme-tabler/resources/assets/css/style.css",
         "asset_attributes": []
     },
-    "https://cdn.datatables.net/2.1.8/js/dataTables.bootstrap5.min.js": {
-        "asset_name": "https://cdn.datatables.net/2.1.8/js/dataTables.bootstrap5.min.js",
-        "asset_path": "https://cdn.datatables.net/2.1.8/js/dataTables.bootstrap5.min.js",
-        "asset_disk_path": "basset/cdn.datatables.net/2.1.8/js/dataTables.bootstrap5.min.js",
-        "asset_attributes": []
-    },
-    "https://cdn.datatables.net/responsive/3.0.3/js/dataTables.responsive.min.js": {
-        "asset_name": "https://cdn.datatables.net/responsive/3.0.3/js/dataTables.responsive.min.js",
-        "asset_path": "https://cdn.datatables.net/responsive/3.0.3/js/dataTables.responsive.min.js",
-        "asset_disk_path": "basset/cdn.datatables.net/responsive/3.0.3/js/dataTables.responsive.min.js",
-        "asset_attributes": []
-    },
-    "https://cdn.datatables.net/fixedheader/4.0.1/js/dataTables.fixedHeader.min.js": {
-        "asset_name": "https://cdn.datatables.net/fixedheader/4.0.1/js/dataTables.fixedHeader.min.js",
-        "asset_path": "https://cdn.datatables.net/fixedheader/4.0.1/js/dataTables.fixedHeader.min.js",
-        "asset_disk_path": "basset/cdn.datatables.net/fixedheader/4.0.1/js/dataTables.fixedHeader.min.js",
-        "asset_attributes": []
-    },
-    "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/crud/src/resources/assets/img/spinner.svg": {
-        "asset_name": "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/crud/src/resources/assets/img/spinner.svg",
-        "asset_path": "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/crud/src/resources/assets/img/spinner.svg",
-        "asset_disk_path": "basset/vendor/backpack/crud/src/resources/assets/img/spinner.svg",
-        "asset_attributes": []
-    },
-    "https://cdn.datatables.net/2.1.8/css/dataTables.bootstrap5.min.css": {
-        "asset_name": "https://cdn.datatables.net/2.1.8/css/dataTables.bootstrap5.min.css",
-        "asset_path": "https://cdn.datatables.net/2.1.8/css/dataTables.bootstrap5.min.css",
-        "asset_disk_path": "basset/cdn.datatables.net/2.1.8/css/dataTables.bootstrap5.min.css",
-        "asset_attributes": []
-    },
-    "https://cdn.datatables.net/responsive/3.0.3/css/responsive.dataTables.min.css": {
-        "asset_name": "https://cdn.datatables.net/responsive/3.0.3/css/responsive.dataTables.min.css",
-        "asset_path": "https://cdn.datatables.net/responsive/3.0.3/css/responsive.dataTables.min.css",
-        "asset_disk_path": "basset/cdn.datatables.net/responsive/3.0.3/css/responsive.dataTables.min.css",
-        "asset_attributes": []
-    },
-    "https://cdn.datatables.net/fixedheader/4.0.1/css/fixedHeader.dataTables.min.css": {
-        "asset_name": "https://cdn.datatables.net/fixedheader/4.0.1/css/fixedHeader.dataTables.min.css",
-        "asset_path": "https://cdn.datatables.net/fixedheader/4.0.1/css/fixedHeader.dataTables.min.css",
-        "asset_disk_path": "basset/cdn.datatables.net/fixedheader/4.0.1/css/fixedHeader.dataTables.min.css",
-        "asset_attributes": []
-    },
-    "https://cdn.jsdelivr.net/npm/summernote@0.9.1/dist/summernote-lite.min.css": {
-        "asset_name": "https://cdn.jsdelivr.net/npm/summernote@0.9.1/dist/summernote-lite.min.css",
-        "asset_path": "https://cdn.jsdelivr.net/npm/summernote@0.9.1/dist/summernote-lite.min.css",
-        "asset_disk_path": "basset/cdn.jsdelivr.net/npm/summernote@0.9.1/dist/summernote-lite.min.css",
-        "asset_attributes": []
-    },
-    "https://cdn.jsdelivr.net/npm/summernote@0.9.1/dist/font/summernote.woff2": {
-        "asset_name": "https://cdn.jsdelivr.net/npm/summernote@0.9.1/dist/font/summernote.woff2",
-        "asset_path": "https://cdn.jsdelivr.net/npm/summernote@0.9.1/dist/font/summernote.woff2",
-        "asset_disk_path": "basset/cdn.jsdelivr.net/npm/summernote@0.9.1/dist/font/summernote.woff2",
-        "asset_attributes": []
-    },
-    "https://cdn.jsdelivr.net/npm/summernote@0.9.1/dist/summernote-lite.min.js": {
-        "asset_name": "https://cdn.jsdelivr.net/npm/summernote@0.9.1/dist/summernote-lite.min.js",
-        "asset_path": "https://cdn.jsdelivr.net/npm/summernote@0.9.1/dist/summernote-lite.min.js",
-        "asset_disk_path": "basset/cdn.jsdelivr.net/npm/summernote@0.9.1/dist/summernote-lite.min.js",
-        "asset_attributes": []
-    },
-    "https://cdn.datatables.net/buttons/3.2.0/js/dataTables.buttons.min.js": {
-        "asset_name": "https://cdn.datatables.net/buttons/3.2.0/js/dataTables.buttons.min.js",
-        "asset_path": "https://cdn.datatables.net/buttons/3.2.0/js/dataTables.buttons.min.js",
-        "asset_disk_path": "basset/cdn.datatables.net/buttons/3.2.0/js/dataTables.buttons.min.js",
-        "asset_attributes": []
-    },
-    "https://cdn.datatables.net/buttons/3.2.0/js/buttons.bootstrap5.min.js": {
-        "asset_name": "https://cdn.datatables.net/buttons/3.2.0/js/buttons.bootstrap5.min.js",
-        "asset_path": "https://cdn.datatables.net/buttons/3.2.0/js/buttons.bootstrap5.min.js",
-        "asset_disk_path": "basset/cdn.datatables.net/buttons/3.2.0/js/buttons.bootstrap5.min.js",
-        "asset_attributes": []
-    },
-    "https://cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js": {
-        "asset_name": "https://cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js",
-        "asset_path": "https://cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js",
-        "asset_disk_path": "basset/cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js",
-        "asset_attributes": []
-    },
-    "https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.18/pdfmake.min.js": {
-        "asset_name": "https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.18/pdfmake.min.js",
-        "asset_path": "https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.18/pdfmake.min.js",
-        "asset_disk_path": "basset/cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.18/pdfmake.min.js",
-        "asset_attributes": []
-    },
-    "https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.18/vfs_fonts.js": {
-        "asset_name": "https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.18/vfs_fonts.js",
-        "asset_path": "https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.18/vfs_fonts.js",
-        "asset_disk_path": "basset/cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.18/vfs_fonts.js",
-        "asset_attributes": []
-    },
-    "https://cdn.datatables.net/buttons/3.2.0/js/buttons.html5.min.js": {
-        "asset_name": "https://cdn.datatables.net/buttons/3.2.0/js/buttons.html5.min.js",
-        "asset_path": "https://cdn.datatables.net/buttons/3.2.0/js/buttons.html5.min.js",
-        "asset_disk_path": "basset/cdn.datatables.net/buttons/3.2.0/js/buttons.html5.min.js",
-        "asset_attributes": []
-    },
-    "https://cdn.datatables.net/buttons/3.2.0/js/buttons.print.min.js": {
-        "asset_name": "https://cdn.datatables.net/buttons/3.2.0/js/buttons.print.min.js",
-        "asset_path": "https://cdn.datatables.net/buttons/3.2.0/js/buttons.print.min.js",
-        "asset_disk_path": "basset/cdn.datatables.net/buttons/3.2.0/js/buttons.print.min.js",
-        "asset_attributes": []
-    },
-    "https://cdn.datatables.net/buttons/3.2.0/js/buttons.colVis.min.js": {
-        "asset_name": "https://cdn.datatables.net/buttons/3.2.0/js/buttons.colVis.min.js",
-        "asset_path": "https://cdn.datatables.net/buttons/3.2.0/js/buttons.colVis.min.js",
-        "asset_disk_path": "basset/cdn.datatables.net/buttons/3.2.0/js/buttons.colVis.min.js",
-        "asset_attributes": []
-    },
-    "https://cdn.datatables.net/buttons/3.2.0/css/buttons.bootstrap5.min.css": {
-        "asset_name": "https://cdn.datatables.net/buttons/3.2.0/css/buttons.bootstrap5.min.css",
-        "asset_path": "https://cdn.datatables.net/buttons/3.2.0/css/buttons.bootstrap5.min.css",
-        "asset_disk_path": "basset/cdn.datatables.net/buttons/3.2.0/css/buttons.bootstrap5.min.css",
-        "asset_attributes": []
-    },
-    "https://cdn.jsdelivr.net/npm/urijs@1.19.11/src/URI.min.js": {
-        "asset_name": "https://cdn.jsdelivr.net/npm/urijs@1.19.11/src/URI.min.js",
-        "asset_path": "https://cdn.jsdelivr.net/npm/urijs@1.19.11/src/URI.min.js",
-        "asset_disk_path": "basset/cdn.jsdelivr.net/npm/urijs@1.19.11/src/URI.min.js",
-        "asset_attributes": []
-    },
-    "https://cdn.jsdelivr.net/npm/jquery-ui@1.13.2/dist/jquery-ui.min.js": {
-        "asset_name": "https://cdn.jsdelivr.net/npm/jquery-ui@1.13.2/dist/jquery-ui.min.js",
-        "asset_path": "https://cdn.jsdelivr.net/npm/jquery-ui@1.13.2/dist/jquery-ui.min.js",
-        "asset_disk_path": "basset/cdn.jsdelivr.net/npm/jquery-ui@1.13.2/dist/jquery-ui.min.js",
-        "asset_attributes": []
-    },
-    "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/crud/src/resources/assets/libs/jquery.mjs.nestedSortable2.js": {
-        "asset_name": "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/crud/src/resources/assets/libs/jquery.mjs.nestedSortable2.js",
-        "asset_path": "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/crud/src/resources/assets/libs/jquery.mjs.nestedSortable2.js",
-        "asset_disk_path": "basset/vendor/backpack/crud/src/resources/assets/libs/jquery.mjs.nestedSortable2.js",
-        "asset_attributes": []
-    },
-    "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.6.0/styles/base16/dracula.min.css": {
-        "asset_name": "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.6.0/styles/base16/dracula.min.css",
-        "asset_path": "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.6.0/styles/base16/dracula.min.css",
-        "asset_disk_path": "basset/cdnjs.cloudflare.com/ajax/libs/highlight.js/11.6.0/styles/base16/dracula.min.css",
-        "asset_attributes": []
-    },
-    "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.6.0/highlight.min.js": {
-        "asset_name": "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.6.0/highlight.min.js",
-        "asset_path": "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.6.0/highlight.min.js",
-        "asset_disk_path": "basset/cdnjs.cloudflare.com/ajax/libs/highlight.js/11.6.0/highlight.min.js",
-        "asset_attributes": []
-    },
-    "https://cdn.jsdelivr.net/npm/jquery@3.6.1/dist/jquery.min.js": {
-        "asset_name": "https://cdn.jsdelivr.net/npm/jquery@3.6.1/dist/jquery.min.js",
-        "asset_path": "https://cdn.jsdelivr.net/npm/jquery@3.6.1/dist/jquery.min.js",
-        "asset_disk_path": "basset/cdn.jsdelivr.net/npm/jquery@3.6.1/dist/jquery.min.js",
-        "asset_attributes": []
-    },
-    "https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js": {
-        "asset_name": "https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js",
-        "asset_path": "https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js",
-        "asset_disk_path": "basset/cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js",
-        "asset_attributes": []
-    },
-    "https://cdn.jsdelivr.net/npm/noty@3.2.0-beta-deprecated/lib/noty.min.js": {
-        "asset_name": "https://cdn.jsdelivr.net/npm/noty@3.2.0-beta-deprecated/lib/noty.min.js",
-        "asset_path": "https://cdn.jsdelivr.net/npm/noty@3.2.0-beta-deprecated/lib/noty.min.js",
-        "asset_disk_path": "basset/cdn.jsdelivr.net/npm/noty@3.2.0-beta-deprecated/lib/noty.min.js",
-        "asset_attributes": []
-    },
-    "https://cdn.jsdelivr.net/npm/sweetalert@2.1.2/dist/sweetalert.min.js": {
-        "asset_name": "https://cdn.jsdelivr.net/npm/sweetalert@2.1.2/dist/sweetalert.min.js",
-        "asset_path": "https://cdn.jsdelivr.net/npm/sweetalert@2.1.2/dist/sweetalert.min.js",
-        "asset_disk_path": "basset/cdn.jsdelivr.net/npm/sweetalert@2.1.2/dist/sweetalert.min.js",
-        "asset_attributes": []
-    },
-    "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/crud/src/resources/assets/js/common.js": {
-        "asset_name": "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/crud/src/resources/assets/js/common.js",
-        "asset_path": "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/crud/src/resources/assets/js/common.js",
-        "asset_disk_path": "basset/vendor/backpack/crud/src/resources/assets/js/common.js",
+    "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/theme-tabler/resources/assets/css/color-adjustments.css": {
+        "asset_name": "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/theme-tabler/resources/assets/css/color-adjustments.css",
+        "asset_path": "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/theme-tabler/resources/assets/css/color-adjustments.css",
+        "asset_disk_path": "basset/vendor/backpack/theme-tabler/resources/assets/css/color-adjustments.css",
         "asset_attributes": []
     },
     "https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.compat.css": {
@@ -257,42 +98,6 @@
         "asset_disk_path": "basset/vendor/backpack/crud/src/resources/assets/css/common.css",
         "asset_attributes": []
     },
-    "https://cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/js/tabler.min.js": {
-        "asset_name": "https://cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/js/tabler.min.js",
-        "asset_path": "https://cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/js/tabler.min.js",
-        "asset_disk_path": "basset/cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/js/tabler.min.js",
-        "asset_attributes": {
-            "integrity": "sha256-tgx2Fg6XYkV027jPEKvmrummSTtgCW/fwV3R3SvZnrk=",
-            "crossorigin": "anonymous"
-        }
-    },
-    "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/theme-tabler/resources/assets/js/tabler.js": {
-        "asset_name": "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/theme-tabler/resources/assets/js/tabler.js",
-        "asset_path": "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/theme-tabler/resources/assets/js/tabler.js",
-        "asset_disk_path": "basset/vendor/backpack/theme-tabler/resources/assets/js/tabler.js",
-        "asset_attributes": []
-    },
-    "https://cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/css/tabler.min.css": {
-        "asset_name": "https://cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/css/tabler.min.css",
-        "asset_path": "https://cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/css/tabler.min.css",
-        "asset_disk_path": "basset/cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/css/tabler.min.css",
-        "asset_attributes": {
-            "integrity": "sha256-fvdQvRBUamldCxJ2etgEi9jz7F3n2u+xBn+dDao9HJo=",
-            "crossorigin": "anonymous"
-        }
-    },
-    "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/theme-tabler/resources/assets/css/style.css": {
-        "asset_name": "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/theme-tabler/resources/assets/css/style.css",
-        "asset_path": "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/theme-tabler/resources/assets/css/style.css",
-        "asset_disk_path": "basset/vendor/backpack/theme-tabler/resources/assets/css/style.css",
-        "asset_attributes": []
-    },
-    "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/theme-tabler/resources/assets/css/color-adjustments.css": {
-        "asset_name": "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/theme-tabler/resources/assets/css/color-adjustments.css",
-        "asset_path": "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/theme-tabler/resources/assets/css/color-adjustments.css",
-        "asset_disk_path": "basset/vendor/backpack/theme-tabler/resources/assets/css/color-adjustments.css",
-        "asset_attributes": []
-    },
     "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/theme-tabler/resources/assets/css/skins/backpack-color-palette.css": {
         "asset_name": "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/theme-tabler/resources/assets/css/skins/backpack-color-palette.css",
         "asset_path": "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/theme-tabler/resources/assets/css/skins/backpack-color-palette.css",
@@ -311,10 +116,61 @@
         "asset_disk_path": "basset/vendor/backpack/theme-tabler/resources/assets/css/skins/fuzzy-background.css",
         "asset_attributes": []
     },
-    "https://www.gravatar.com/avatar/004d9f4343b55091de6782c24d29532e1cb4e7c9d7bf61244cc4be8e10e54ce1.jpg?s=80&d=blank&r=g": {
-        "asset_name": "https://www.gravatar.com/avatar/004d9f4343b55091de6782c24d29532e1cb4e7c9d7bf61244cc4be8e10e54ce1.jpg?s=80&d=blank&r=g",
-        "asset_path": "https://www.gravatar.com/avatar/004d9f4343b55091de6782c24d29532e1cb4e7c9d7bf61244cc4be8e10e54ce1.jpg?s=80&d=blank&r=g",
-        "asset_disk_path": "basset/www.gravatar.com/avatar/004d9f4343b55091de6782c24d29532e1cb4e7c9d7bf61244cc4be8e10e54ce1.jpg",
+    "https://cdn.jsdelivr.net/npm/jquery@3.6.1/dist/jquery.min.js": {
+        "asset_name": "https://cdn.jsdelivr.net/npm/jquery@3.6.1/dist/jquery.min.js",
+        "asset_path": "https://cdn.jsdelivr.net/npm/jquery@3.6.1/dist/jquery.min.js",
+        "asset_disk_path": "basset/cdn.jsdelivr.net/npm/jquery@3.6.1/dist/jquery.min.js",
+        "asset_attributes": []
+    },
+    "https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js": {
+        "asset_name": "https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js",
+        "asset_path": "https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js",
+        "asset_disk_path": "basset/cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js",
+        "asset_attributes": []
+    },
+    "https://cdn.jsdelivr.net/npm/noty@3.2.0-beta-deprecated/lib/noty.min.js": {
+        "asset_name": "https://cdn.jsdelivr.net/npm/noty@3.2.0-beta-deprecated/lib/noty.min.js",
+        "asset_path": "https://cdn.jsdelivr.net/npm/noty@3.2.0-beta-deprecated/lib/noty.min.js",
+        "asset_disk_path": "basset/cdn.jsdelivr.net/npm/noty@3.2.0-beta-deprecated/lib/noty.min.js",
+        "asset_attributes": []
+    },
+    "https://cdn.jsdelivr.net/npm/sweetalert@2.1.2/dist/sweetalert.min.js": {
+        "asset_name": "https://cdn.jsdelivr.net/npm/sweetalert@2.1.2/dist/sweetalert.min.js",
+        "asset_path": "https://cdn.jsdelivr.net/npm/sweetalert@2.1.2/dist/sweetalert.min.js",
+        "asset_disk_path": "basset/cdn.jsdelivr.net/npm/sweetalert@2.1.2/dist/sweetalert.min.js",
+        "asset_attributes": []
+    },
+    "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/crud/src/resources/assets/js/common.js": {
+        "asset_name": "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/crud/src/resources/assets/js/common.js",
+        "asset_path": "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/crud/src/resources/assets/js/common.js",
+        "asset_disk_path": "basset/vendor/backpack/crud/src/resources/assets/js/common.js",
+        "asset_attributes": []
+    },
+    "https://cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/js/tabler.min.js": {
+        "asset_name": "https://cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/js/tabler.min.js",
+        "asset_path": "https://cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/js/tabler.min.js",
+        "asset_disk_path": "basset/cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/js/tabler.min.js",
+        "asset_attributes": {
+            "integrity": "sha256-tgx2Fg6XYkV027jPEKvmrummSTtgCW/fwV3R3SvZnrk=",
+            "crossorigin": "anonymous"
+        }
+    },
+    "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/theme-tabler/resources/assets/js/tabler.js": {
+        "asset_name": "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/theme-tabler/resources/assets/js/tabler.js",
+        "asset_path": "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/theme-tabler/resources/assets/js/tabler.js",
+        "asset_disk_path": "basset/vendor/backpack/theme-tabler/resources/assets/js/tabler.js",
+        "asset_attributes": []
+    },
+    "https://www.gravatar.com/avatar/7c5f9ac3a0e8b71a012b20ce1ae3c30964f633ea8677d6ca874853821e52c635.jpg?s=80&d=blank&r=g": {
+        "asset_name": "https://www.gravatar.com/avatar/7c5f9ac3a0e8b71a012b20ce1ae3c30964f633ea8677d6ca874853821e52c635.jpg?s=80&d=blank&r=g",
+        "asset_path": "https://www.gravatar.com/avatar/7c5f9ac3a0e8b71a012b20ce1ae3c30964f633ea8677d6ca874853821e52c635.jpg?s=80&d=blank&r=g",
+        "asset_disk_path": "basset/www.gravatar.com/avatar/7c5f9ac3a0e8b71a012b20ce1ae3c30964f633ea8677d6ca874853821e52c635.jpg",
+        "asset_attributes": []
+    },
+    "tabler-menu-javascript.js": {
+        "asset_name": "tabler-menu-javascript.js",
+        "asset_path": "C:\\Users\\anemb\\Desktop\\bem-transport\\tabler-menu-javascript.js",
+        "asset_disk_path": "basset/tabler-menu-javascript-0a9427d9.js",
         "asset_attributes": []
     },
     "https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css": {
@@ -327,6 +183,144 @@
         "asset_name": "https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js",
         "asset_path": "https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js",
         "asset_disk_path": "basset/cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js",
+        "asset_attributes": []
+    },
+    "backpack/crud/fields/upload-field.css": {
+        "asset_name": "backpack/crud/fields/upload-field.css",
+        "asset_path": "C:\\Users\\anemb\\Desktop\\bem-transport\\backpack/crud/fields/upload-field.css",
+        "asset_disk_path": "basset/backpack/crud/fields/upload-field-ccf2fd0e.css",
+        "asset_attributes": []
+    },
+    "backpack/crud/fields/upload-field.js": {
+        "asset_name": "backpack/crud/fields/upload-field.js",
+        "asset_path": "C:\\Users\\anemb\\Desktop\\bem-transport\\backpack/crud/fields/upload-field.js",
+        "asset_disk_path": "basset/backpack/crud/fields/upload-field-79a9ccc3.js",
+        "asset_attributes": []
+    },
+    "https://www.gravatar.com/avatar/06bc4f40fb2f37508347bb06df5226b6ff24cf1443892119774008a3710f8eb2.jpg?s=80&d=blank&r=g": {
+        "asset_name": "https://www.gravatar.com/avatar/06bc4f40fb2f37508347bb06df5226b6ff24cf1443892119774008a3710f8eb2.jpg?s=80&d=blank&r=g",
+        "asset_path": "https://www.gravatar.com/avatar/06bc4f40fb2f37508347bb06df5226b6ff24cf1443892119774008a3710f8eb2.jpg?s=80&d=blank&r=g",
+        "asset_disk_path": "basset/www.gravatar.com/avatar/06bc4f40fb2f37508347bb06df5226b6ff24cf1443892119774008a3710f8eb2.jpg",
+        "asset_attributes": []
+    },
+    "https://www.gravatar.com/avatar/8df19dbef7116cefb8f3e59d3cd2b4cd2396a1bea7609bea37283fc6fa6ff746.jpg?s=80&d=blank&r=g": {
+        "asset_name": "https://www.gravatar.com/avatar/8df19dbef7116cefb8f3e59d3cd2b4cd2396a1bea7609bea37283fc6fa6ff746.jpg?s=80&d=blank&r=g",
+        "asset_path": "https://www.gravatar.com/avatar/8df19dbef7116cefb8f3e59d3cd2b4cd2396a1bea7609bea37283fc6fa6ff746.jpg?s=80&d=blank&r=g",
+        "asset_disk_path": "basset/www.gravatar.com/avatar/8df19dbef7116cefb8f3e59d3cd2b4cd2396a1bea7609bea37283fc6fa6ff746.jpg",
+        "asset_attributes": []
+    },
+    "https://www.gravatar.com/avatar/a94fd8e52508c6c0ad4ad2c78c94d7822f644e7ec848df1bf8fa8a6263afe1b2.jpg?s=80&d=blank&r=g": {
+        "asset_name": "https://www.gravatar.com/avatar/a94fd8e52508c6c0ad4ad2c78c94d7822f644e7ec848df1bf8fa8a6263afe1b2.jpg?s=80&d=blank&r=g",
+        "asset_path": "https://www.gravatar.com/avatar/a94fd8e52508c6c0ad4ad2c78c94d7822f644e7ec848df1bf8fa8a6263afe1b2.jpg?s=80&d=blank&r=g",
+        "asset_disk_path": "basset/www.gravatar.com/avatar/a94fd8e52508c6c0ad4ad2c78c94d7822f644e7ec848df1bf8fa8a6263afe1b2.jpg",
+        "asset_attributes": []
+    },
+    "https://cdn.datatables.net/2.1.8/js/dataTables.min.js": {
+        "asset_name": "https://cdn.datatables.net/2.1.8/js/dataTables.min.js",
+        "asset_path": "https://cdn.datatables.net/2.1.8/js/dataTables.min.js",
+        "asset_disk_path": "basset/cdn.datatables.net/2.1.8/js/dataTables.min.js",
+        "asset_attributes": []
+    },
+    "https://cdn.datatables.net/2.1.8/js/dataTables.bootstrap5.min.js": {
+        "asset_name": "https://cdn.datatables.net/2.1.8/js/dataTables.bootstrap5.min.js",
+        "asset_path": "https://cdn.datatables.net/2.1.8/js/dataTables.bootstrap5.min.js",
+        "asset_disk_path": "basset/cdn.datatables.net/2.1.8/js/dataTables.bootstrap5.min.js",
+        "asset_attributes": []
+    },
+    "https://cdn.datatables.net/responsive/3.0.3/js/dataTables.responsive.min.js": {
+        "asset_name": "https://cdn.datatables.net/responsive/3.0.3/js/dataTables.responsive.min.js",
+        "asset_path": "https://cdn.datatables.net/responsive/3.0.3/js/dataTables.responsive.min.js",
+        "asset_disk_path": "basset/cdn.datatables.net/responsive/3.0.3/js/dataTables.responsive.min.js",
+        "asset_attributes": []
+    },
+    "https://cdn.datatables.net/fixedheader/4.0.1/js/dataTables.fixedHeader.min.js": {
+        "asset_name": "https://cdn.datatables.net/fixedheader/4.0.1/js/dataTables.fixedHeader.min.js",
+        "asset_path": "https://cdn.datatables.net/fixedheader/4.0.1/js/dataTables.fixedHeader.min.js",
+        "asset_disk_path": "basset/cdn.datatables.net/fixedheader/4.0.1/js/dataTables.fixedHeader.min.js",
+        "asset_attributes": []
+    },
+    "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/crud/src/resources/assets/img/spinner.svg": {
+        "asset_name": "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/crud/src/resources/assets/img/spinner.svg",
+        "asset_path": "C:\\Users\\anemb\\Desktop\\bem-transport\\vendor/backpack/crud/src/resources/assets/img/spinner.svg",
+        "asset_disk_path": "basset/vendor/backpack/crud/src/resources/assets/img/spinner.svg",
+        "asset_attributes": []
+    },
+    "https://cdn.datatables.net/2.1.8/css/dataTables.bootstrap5.min.css": {
+        "asset_name": "https://cdn.datatables.net/2.1.8/css/dataTables.bootstrap5.min.css",
+        "asset_path": "https://cdn.datatables.net/2.1.8/css/dataTables.bootstrap5.min.css",
+        "asset_disk_path": "basset/cdn.datatables.net/2.1.8/css/dataTables.bootstrap5.min.css",
+        "asset_attributes": []
+    },
+    "https://cdn.datatables.net/responsive/3.0.3/css/responsive.dataTables.min.css": {
+        "asset_name": "https://cdn.datatables.net/responsive/3.0.3/css/responsive.dataTables.min.css",
+        "asset_path": "https://cdn.datatables.net/responsive/3.0.3/css/responsive.dataTables.min.css",
+        "asset_disk_path": "basset/cdn.datatables.net/responsive/3.0.3/css/responsive.dataTables.min.css",
+        "asset_attributes": []
+    },
+    "https://cdn.datatables.net/fixedheader/4.0.1/css/fixedHeader.dataTables.min.css": {
+        "asset_name": "https://cdn.datatables.net/fixedheader/4.0.1/css/fixedHeader.dataTables.min.css",
+        "asset_path": "https://cdn.datatables.net/fixedheader/4.0.1/css/fixedHeader.dataTables.min.css",
+        "asset_disk_path": "basset/cdn.datatables.net/fixedheader/4.0.1/css/fixedHeader.dataTables.min.css",
+        "asset_attributes": []
+    },
+    "https://www.gravatar.com/avatar/004d9f4343b55091de6782c24d29532e1cb4e7c9d7bf61244cc4be8e10e54ce1.jpg?s=80&d=blank&r=g": {
+        "asset_name": "https://www.gravatar.com/avatar/004d9f4343b55091de6782c24d29532e1cb4e7c9d7bf61244cc4be8e10e54ce1.jpg?s=80&d=blank&r=g",
+        "asset_path": "https://www.gravatar.com/avatar/004d9f4343b55091de6782c24d29532e1cb4e7c9d7bf61244cc4be8e10e54ce1.jpg?s=80&d=blank&r=g",
+        "asset_disk_path": "basset/www.gravatar.com/avatar/004d9f4343b55091de6782c24d29532e1cb4e7c9d7bf61244cc4be8e10e54ce1.jpg",
+        "asset_attributes": []
+    },
+    "https://www.gravatar.com/avatar/9ef05c863dfe2a16c15e552271218a765a9e1145271bb157e2b96a69d3858d88.jpg?s=80&d=blank&r=g": {
+        "asset_name": "https://www.gravatar.com/avatar/9ef05c863dfe2a16c15e552271218a765a9e1145271bb157e2b96a69d3858d88.jpg?s=80&d=blank&r=g",
+        "asset_path": "https://www.gravatar.com/avatar/9ef05c863dfe2a16c15e552271218a765a9e1145271bb157e2b96a69d3858d88.jpg?s=80&d=blank&r=g",
+        "asset_disk_path": "basset/www.gravatar.com/avatar/9ef05c863dfe2a16c15e552271218a765a9e1145271bb157e2b96a69d3858d88.jpg",
+        "asset_attributes": []
+    },
+    "https://www.gravatar.com/avatar/13db0257558bbe4520838fd1055778b9d945fe119697c825a0d5157cfdac5e95.jpg?s=80&d=blank&r=g": {
+        "asset_name": "https://www.gravatar.com/avatar/13db0257558bbe4520838fd1055778b9d945fe119697c825a0d5157cfdac5e95.jpg?s=80&d=blank&r=g",
+        "asset_path": "https://www.gravatar.com/avatar/13db0257558bbe4520838fd1055778b9d945fe119697c825a0d5157cfdac5e95.jpg?s=80&d=blank&r=g",
+        "asset_disk_path": "basset/www.gravatar.com/avatar/13db0257558bbe4520838fd1055778b9d945fe119697c825a0d5157cfdac5e95.jpg",
+        "asset_attributes": []
+    },
+    "https://www.gravatar.com/avatar/316f2a78046ef3f7e8cd37dc843e504052a7cae8bceafdc39a6a3b959a8d9d20.jpg?s=80&d=blank&r=g": {
+        "asset_name": "https://www.gravatar.com/avatar/316f2a78046ef3f7e8cd37dc843e504052a7cae8bceafdc39a6a3b959a8d9d20.jpg?s=80&d=blank&r=g",
+        "asset_path": "https://www.gravatar.com/avatar/316f2a78046ef3f7e8cd37dc843e504052a7cae8bceafdc39a6a3b959a8d9d20.jpg?s=80&d=blank&r=g",
+        "asset_disk_path": "basset/www.gravatar.com/avatar/316f2a78046ef3f7e8cd37dc843e504052a7cae8bceafdc39a6a3b959a8d9d20.jpg",
+        "asset_attributes": []
+    },
+    "https://www.gravatar.com/avatar/29d342770bd914182237f69db91e5ff7f24a2466d4133d57a3bdc2b0dca604c4.jpg?s=80&d=blank&r=g": {
+        "asset_name": "https://www.gravatar.com/avatar/29d342770bd914182237f69db91e5ff7f24a2466d4133d57a3bdc2b0dca604c4.jpg?s=80&d=blank&r=g",
+        "asset_path": "https://www.gravatar.com/avatar/29d342770bd914182237f69db91e5ff7f24a2466d4133d57a3bdc2b0dca604c4.jpg?s=80&d=blank&r=g",
+        "asset_disk_path": "basset/www.gravatar.com/avatar/29d342770bd914182237f69db91e5ff7f24a2466d4133d57a3bdc2b0dca604c4.jpg",
+        "asset_attributes": []
+    },
+    "https://www.gravatar.com/avatar/6d148d844a8bc3635ec67ff7121da90caf5363668ca2cc1ba59c09827cd2b153.jpg?s=80&d=blank&r=g": {
+        "asset_name": "https://www.gravatar.com/avatar/6d148d844a8bc3635ec67ff7121da90caf5363668ca2cc1ba59c09827cd2b153.jpg?s=80&d=blank&r=g",
+        "asset_path": "https://www.gravatar.com/avatar/6d148d844a8bc3635ec67ff7121da90caf5363668ca2cc1ba59c09827cd2b153.jpg?s=80&d=blank&r=g",
+        "asset_disk_path": "basset/www.gravatar.com/avatar/6d148d844a8bc3635ec67ff7121da90caf5363668ca2cc1ba59c09827cd2b153.jpg",
+        "asset_attributes": []
+    },
+    "https://www.gravatar.com/avatar/c936fa3a33a389cb86db8ba327f7ec1c105133c5503815b9bb6700cae84cdd73.jpg?s=80&d=blank&r=g": {
+        "asset_name": "https://www.gravatar.com/avatar/c936fa3a33a389cb86db8ba327f7ec1c105133c5503815b9bb6700cae84cdd73.jpg?s=80&d=blank&r=g",
+        "asset_path": "https://www.gravatar.com/avatar/c936fa3a33a389cb86db8ba327f7ec1c105133c5503815b9bb6700cae84cdd73.jpg?s=80&d=blank&r=g",
+        "asset_disk_path": "basset/www.gravatar.com/avatar/c936fa3a33a389cb86db8ba327f7ec1c105133c5503815b9bb6700cae84cdd73.jpg",
+        "asset_attributes": []
+    },
+    "https://www.gravatar.com/avatar/68ab9eae931e834c8358b6d4b9c9f1dd07500d4f047ee73a4481f2213d35f441.jpg?s=80&d=blank&r=g": {
+        "asset_name": "https://www.gravatar.com/avatar/68ab9eae931e834c8358b6d4b9c9f1dd07500d4f047ee73a4481f2213d35f441.jpg?s=80&d=blank&r=g",
+        "asset_path": "https://www.gravatar.com/avatar/68ab9eae931e834c8358b6d4b9c9f1dd07500d4f047ee73a4481f2213d35f441.jpg?s=80&d=blank&r=g",
+        "asset_disk_path": "basset/www.gravatar.com/avatar/68ab9eae931e834c8358b6d4b9c9f1dd07500d4f047ee73a4481f2213d35f441.jpg",
+        "asset_attributes": []
+    },
+    "https://www.gravatar.com/avatar/7440d4ddbae88dab2ac43195eb810497ab5e0abc623d77430bb3152716170265.jpg?s=80&d=blank&r=g": {
+        "asset_name": "https://www.gravatar.com/avatar/7440d4ddbae88dab2ac43195eb810497ab5e0abc623d77430bb3152716170265.jpg?s=80&d=blank&r=g",
+        "asset_path": "https://www.gravatar.com/avatar/7440d4ddbae88dab2ac43195eb810497ab5e0abc623d77430bb3152716170265.jpg?s=80&d=blank&r=g",
+        "asset_disk_path": "basset/www.gravatar.com/avatar/7440d4ddbae88dab2ac43195eb810497ab5e0abc623d77430bb3152716170265.jpg",
+        "asset_attributes": []
+    },
+    "backpack/crud/buttons/delete-button.js": {
+        "asset_name": "backpack/crud/buttons/delete-button.js",
+        "asset_path": "C:\\Users\\anemb\\Desktop\\bem-transport\\backpack/crud/buttons/delete-button.js",
+        "asset_disk_path": "basset/backpack/crud/buttons/delete-button-ddf4da42.js",
         "asset_attributes": []
     }
 }

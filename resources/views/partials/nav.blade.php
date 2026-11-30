@@ -15,6 +15,7 @@
             <a href="{{ route('about') }}" class="text-sm font-medium transition-colors hover:text-brand-700 {{ request()->routeIs('about') ? 'text-brand-700' : 'text-slate-600' }}">About</a>
             <a href="{{ route('services') }}" class="text-sm font-medium transition-colors hover:text-brand-700 {{ request()->routeIs('services') ? 'text-brand-700' : 'text-slate-600' }}">Services</a>
             <a href="{{ route('services') }}#routes" class="rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-800">View Routes</a>
+            <a href="{{ backpack_url('login') }}" class="rounded-full border border-brand-700 px-5 py-2.5 text-sm font-semibold text-brand-700 transition hover:bg-brand-50">Staff Portal</a>
         </div>
 
         {{-- Mobile menu button --}}
@@ -35,6 +36,7 @@
             <a href="{{ route('about') }}" class="block rounded-lg px-3 py-2 text-base font-medium {{ request()->routeIs('about') ? 'bg-brand-50 text-brand-700' : 'text-slate-700 hover:bg-slate-50' }}">About</a>
             <a href="{{ route('services') }}" class="block rounded-lg px-3 py-2 text-base font-medium {{ request()->routeIs('services') ? 'bg-brand-50 text-brand-700' : 'text-slate-700 hover:bg-slate-50' }}">Services</a>
             <a href="{{ route('services') }}#routes" class="mt-2 block rounded-lg bg-brand-700 px-3 py-2 text-center text-base font-semibold text-white">View Routes</a>
+            <a href="{{ backpack_url('login') }}" class="mt-2 block rounded-lg border border-brand-700 px-3 py-2 text-center text-base font-semibold text-brand-700">Staff Portal</a>
         </div>
     </div>
 </header>

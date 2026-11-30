@@ -12,6 +12,7 @@
     <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link href="{{ asset('css/required-fields.css') }}" rel="stylesheet">
 </head>
 <body class="min-h-screen bg-white font-sans text-slate-800 antialiased">
 

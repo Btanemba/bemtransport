@@ -4,12 +4,10 @@ namespace App\Models;
 
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Person extends Model
 {
     use CrudTrait;
-     use SoftDeletes;
 
      protected $table = 'persons';
 
@@ -23,9 +21,18 @@ class Person extends Model
         'city',
         'county',
         'number',
+        'identification_type',
+        'national_id',
+        'passport_number',
+        'id_document',
         'country',
         'profile_photo',
     ];
+
+    public function bemRoles()
+    {
+        return $this->belongsToMany(BemRole::class, 'bem_role_person');
+    }
 
     public function user()
 {

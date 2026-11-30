@@ -1,0 +1,18 @@
+@include('crud::fields.inc.wrapper_start')
+    @if ($entry->user && $entry->user->email)
+        <p>Account email: {{ $entry->user->email }}</p>
+        <button type="submit" form="person-password-invitation" class="btn btn-primary">
+            <i class="la la-envelope"></i> Send password invitation
+        </button>
+    @else
+        <p>This person does not have a user account with an email address.</p>
+    @endif
+@include('crud::fields.inc.wrapper_end')
+
+@if ($entry->user && $entry->user->email)
+    @push('after_scripts')
+        <form id="person-password-invitation" method="post" action="{{ route('person.password-invitation', $entry->getKey()) }}">
+            @csrf
+        </form>
+    @endpush
+@endif

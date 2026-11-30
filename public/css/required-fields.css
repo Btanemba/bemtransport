@@ -1,0 +1,13 @@
+[bp-section="crud-field"].required :is(input:not([type="hidden"]), select, textarea, .select2-selection),
+form :is(input, select, textarea):required,
+.bem-form-wrap form .form-control,
+.page-center form[action*="/password/"] .form-control {
+    border-color: #dc3545 !important;
+}
+
+[bp-section="crud-field"].required :is(input:not([type="hidden"]), select, textarea):focus,
+form :is(input, select, textarea):required:focus,
+.bem-form-wrap form .form-control:focus,
+.page-center form[action*="/password/"] .form-control:focus {
+    border-color: #dc3545 !important;
+}

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\PersonCrudController;
 use Illuminate\Support\Facades\Route;
 
 // --------------------------
@@ -16,7 +17,12 @@ Route::group([
     ),
     'namespace' => 'App\Http\Controllers\Admin',
 ], function () { // custom admin routes
+    Route::get('my-profile', [PersonCrudController::class, 'myProfile'])->name('person.my-profile');
+    Route::post('person/{person}/password-invitation', [PersonCrudController::class, 'sendPasswordInvitation'])
+        ->name('person.password-invitation');
     Route::crud('person', 'PersonCrudController');
+    Route::crud('bem-role', 'BemRoleCrudController');
+    Route::crud('pass-type', 'PassTypeCrudController');
 }); // this should be the absolute last line of this file
 
 /**
