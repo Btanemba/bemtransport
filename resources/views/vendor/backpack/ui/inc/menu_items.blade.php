@@ -6,3 +6,6 @@
 
 
 <x-backpack::menu-item title="Pass types" icon="las la-ticket-alt" :link="backpack_url('pass-type')" />
+@if (backpack_user()?->hasAdministratorRole())
+	<x-backpack::menu-item title="Bus cards" icon="las la-id-card" :link="backpack_url('rfid-card')" />
+@endif

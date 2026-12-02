@@ -34,6 +34,16 @@ class Person extends Model
         return $this->belongsToMany(BemRole::class, 'bem_role_person');
     }
 
+    public function rfidCards()
+    {
+        return $this->hasMany(RfidCard::class);
+    }
+
+    public function getFullNameAttribute(): string
+    {
+        return trim($this->first_name . ' ' . $this->last_name);
+    }
+
     public function user()
 {
     return $this->hasOne(User::class);

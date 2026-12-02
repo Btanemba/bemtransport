@@ -248,6 +248,8 @@ class PersonCrudController extends CrudController
 
         if ($status === Password::RESET_LINK_SENT) {
             Alert::success('Password setup invitation sent.')->flash();
+
+            return back()->with('password_invitation_sent', $person->getKey());
         } elseif ($status === Password::RESET_THROTTLED) {
             Alert::warning('An invitation was sent recently. Please wait before sending another.')->flash();
         } else {

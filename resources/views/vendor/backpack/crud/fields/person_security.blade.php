@@ -1,7 +1,10 @@
 @include('crud::fields.inc.wrapper_start')
     @if ($entry->user && $entry->user->email)
         <p>Account email: {{ $entry->user->email }}</p>
-        <button type="submit" form="person-password-invitation" class="btn btn-primary">
+        @if ((string) session('password_invitation_sent') === (string) $entry->getKey())
+            <p>Invitation already sent.</p>
+        @endif
+        <button type="button" form="person-password-invitation" onclick="this.form.requestSubmit()" class="btn btn-primary">
             <i class="la la-envelope"></i> Send password invitation
         </button>
     @else
@@ -14,5 +17,12 @@
         <form id="person-password-invitation" method="post" action="{{ route('person.password-invitation', $entry->getKey()) }}">
             @csrf
         </form>
+        @if ((string) session('password_invitation_sent') === (string) $entry->getKey())
+            <script>
+                jQuery(function ($) {
+                    $('#form_tabs a[tab_name="security"]').tab('show');
+                });
+            </script>
+        @endif
     @endpush
 @endif

@@ -25,11 +25,11 @@ class SetPasswordInvitation extends Notification
             . '?email=' . urlencode($notifiable->getEmailForPasswordReset());
 
         return (new MailMessage)
-            ->subject('Set up your BEM Transport password')
-            ->greeting('Hello ' . $notifiable->name . ',')
-            ->line('You have been invited to set up your BEM Transport account.')
-            ->action('Set password', $url)
-            ->line('This link expires in ' . config('auth.passwords.' . config('backpack.base.passwords') . '.expire') . ' minutes.')
-            ->line('If you did not expect this invitation, you can ignore this email.');
+            ->subject("You're invited to BEM Transport — set up your account")
+            ->view('emails.set-password-invitation', [
+                'name' => $notifiable->name,
+                'url' => $url,
+                'expiresInMinutes' => config('auth.passwords.' . config('backpack.base.passwords') . '.expire'),
+            ]);
     }
 }

@@ -23,6 +23,7 @@ Route::group([
     Route::crud('person', 'PersonCrudController');
     Route::crud('bem-role', 'BemRoleCrudController');
     Route::crud('pass-type', 'PassTypeCrudController');
+    Route::crud('rfid-card', 'RfidCardCrudController');
 }); // this should be the absolute last line of this file
 
 /**
