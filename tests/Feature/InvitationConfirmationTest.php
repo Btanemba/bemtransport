@@ -9,6 +9,7 @@ use App\Notifications\SetPasswordInvitation;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Mail\Mailer;
 use Illuminate\Mail\Transport\ArrayTransport;
+use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Notification;
@@ -65,6 +66,133 @@ class InvitationConfirmationTest extends TestCase
         ])->assertSessionHasNoErrors();
 
         $this->assertTrue(Hash::check('new-password', $recipient->fresh()->password));
+    }
+
+    public function test_password_reset_sends_verification_only_after_success_for_unverified_user(): void
+    {
+        Notification::fake();
+        $recipient = User::factory()->unverified()->create();
+        $broker = Password::broker(config('backpack.base.passwords'));
+        if (! $broker instanceof \Illuminate\Auth\Passwords\PasswordBroker) {
+            $this->fail('The password broker is unavailable.');
+        }
+        $token = $broker->createToken($recipient);
+
+        $this->post(route('backpack.auth.password.reset'), [
+            'token' => $token,
+            'email' => $recipient->email,
+            'password' => 'new-password',
+            'password_confirmation' => 'different-password',
+        ])->assertSessionHasErrors('password');
+        Notification::assertNothingSent();
+
+        $this->post(route('backpack.auth.password.reset'), [
+            'token' => $token,
+            'email' => $recipient->email,
+            'password' => 'new-password',
+            'password_confirmation' => 'new-password',
+        ])->assertSessionHasNoErrors();
+        Notification::assertSentToTimes($recipient, VerifyEmail::class, 1);
+    }
+
+    public function test_password_reset_does_not_send_verification_to_verified_user(): void
+    {
+        Notification::fake();
+        $recipient = User::factory()->create();
+        $broker = Password::broker(config('backpack.base.passwords'));
+        if (! $broker instanceof \Illuminate\Auth\Passwords\PasswordBroker) {
+            $this->fail('The password broker is unavailable.');
+        }
+        $token = $broker->createToken($recipient);
+
+        $this->post(route('backpack.auth.password.reset'), [
+            'token' => $token,
+            'email' => $recipient->email,
+            'password' => 'new-password',
+            'password_confirmation' => 'new-password',
+        ])->assertSessionHasNoErrors();
+        Notification::assertNothingSent();
+    }
+
+    public function test_password_reset_sends_a_rendered_verification_email(): void
+    {
+        config(['mail.default' => 'array']);
+        $recipient = User::factory()->unverified()->create();
+        $broker = Password::broker(config('backpack.base.passwords'));
+        if (! $broker instanceof \Illuminate\Auth\Passwords\PasswordBroker) {
+            $this->fail('The password broker is unavailable.');
+        }
+        $token = $broker->createToken($recipient);
+
+        $this->post(route('backpack.auth.password.reset'), [
+            'token' => $token,
+            'email' => $recipient->email,
+            'password' => 'new-password',
+            'password_confirmation' => 'new-password',
+        ])->assertSessionHasNoErrors();
+
+        $mailer = Mail::mailer('array');
+        if (! $mailer instanceof Mailer) {
+            $this->fail('The Laravel mailer is unavailable.');
+        }
+        $transport = $mailer->getSymfonyTransport();
+        if (! $transport instanceof ArrayTransport) {
+            $this->fail('The array mail transport is unavailable.');
+        }
+        $messages = $transport->messages();
+        $this->assertCount(1, $messages);
+        $message = $messages->first()->getOriginalMessage();
+        $this->assertSame($recipient->email, $message->getTo()[0]->getAddress());
+        $this->assertStringContainsString('Verify Email Address', $message->getHtmlBody());
+        $this->assertStringContainsString('bem-verify-email', $message->getHtmlBody());
+        $this->assertStringContainsString($recipient->name, $message->getHtmlBody());
+        preg_match('/href="([^"]+)"/', $message->getHtmlBody(), $matches);
+        $this->assertNotEmpty($matches);
+        $this->get(html_entity_decode($matches[1]))->assertRedirect();
+        $this->assertTrue($recipient->fresh()->hasVerifiedEmail());
+    }
+
+    public function test_password_reset_succeeds_when_verification_email_fails(): void
+    {
+        Notification::shouldReceive('send')->once()->andThrow(new \RuntimeException('Mail transport unavailable'));
+        $recipient = User::factory()->unverified()->create();
+        $broker = Password::broker(config('backpack.base.passwords'));
+        if (! $broker instanceof \Illuminate\Auth\Passwords\PasswordBroker) {
+            $this->fail('The password broker is unavailable.');
+        }
+        $token = $broker->createToken($recipient);
+
+        $this->post(route('backpack.auth.password.reset'), [
+            'token' => $token,
+            'email' => $recipient->email,
+            'password' => 'new-password',
+            'password_confirmation' => 'new-password',
+        ])->assertSessionHasNoErrors();
+
+        $this->assertTrue(Hash::check('new-password', $recipient->fresh()->password));
+        $this->assertFalse($broker->tokenExists($recipient, $token));
+    }
+
+    public function test_verification_resend_uses_the_branded_email(): void
+    {
+        config(['mail.default' => 'array']);
+        $recipient = User::factory()->unverified()->create();
+
+        $this->actingAs($recipient, 'backpack')->post(route('verification.send'))->assertRedirect();
+
+        $mailer = Mail::mailer('array');
+        if (! $mailer instanceof Mailer) {
+            $this->fail('The Laravel mailer is unavailable.');
+        }
+        $transport = $mailer->getSymfonyTransport();
+        if (! $transport instanceof ArrayTransport) {
+            $this->fail('The array mail transport is unavailable.');
+        }
+        $messages = $transport->messages();
+        $this->assertCount(1, $messages);
+        $message = $messages->first()->getOriginalMessage();
+        $this->assertSame($recipient->email, $message->getTo()[0]->getAddress());
+        $this->assertStringContainsString('bem-verify-email', $message->getHtmlBody());
     }
 
     public function test_invitation_renders_and_reaches_the_mail_transport(): void
