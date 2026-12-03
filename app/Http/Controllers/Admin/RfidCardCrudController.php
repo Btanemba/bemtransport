@@ -3,11 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Requests\RfidCardRequest;
+use App\Models\CardRequest;
 use App\Models\Person;
 use App\Models\RfidCard;
 use Backpack\CRUD\app\Http\Controllers\CrudController;
 use Backpack\CRUD\app\Library\CrudPanel\CrudPanelFacade as CRUD;
 use Illuminate\Database\QueryException;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class RfidCardCrudController extends CrudController
@@ -31,10 +33,15 @@ class RfidCardCrudController extends CrudController
 
     protected function setupListOperation()
     {
+        CRUD::column('last_name')->label('Last name')->type('select')->entity('person')->model(Person::class)->attribute('last_name');
+        CRUD::column('first_name')->label('First name')->type('select')->entity('person')->model(Person::class)->attribute('first_name');
+        CRUD::column('photo')->label('Photo')->type('image')
+            ->value(fn ($entry) => $entry->person?->profile_photo)
+            ->disk('local')->temporary(true)->expiration(5)->height('48px')->width('48px')
+            ->orderable(false)->searchLogic(false);
         CRUD::column('card_number')->label('Card number');
         CRUD::column('card_uid')->label('Card UID');
-        CRUD::column('person')->type('select')->entity('person')->model(Person::class)->attribute('full_name');
-        CRUD::column('issued_at')->type('datetime');
+        CRUD::column('issued_at')->label('Issued')->type('datetime');
         CRUD::column('status')->type('select_from_array')->options(RfidCard::STATUSES);
         CRUD::with('person');
     }
@@ -44,10 +51,16 @@ class RfidCardCrudController extends CrudController
         CRUD::setValidation(RfidCardRequest::class);
         CRUD::setCreateView('admin.rfid-cards.create');
         $entry = $this->crud->getCurrentEntry();
+        $requestedPersonId = null;
+        if (! $entry && request()->filled('person_id')) {
+            $data = request()->validate(['person_id' => ['required', 'integer', 'exists:persons,id']]);
+            $requestedPersonId = $data['person_id'];
+        }
         $currentPersonId = $entry ? $entry->person_id : null;
         CRUD::field('card_heading')->type('custom_html')->value('<h3 class="h4 mb-3">Card details</h3>')
             ->wrapper(['class' => 'col-12']);
         CRUD::field('person_id')->label('Person')->type('rfid_person')->entity('person')->model(Person::class)->attribute('full_name')->allows_null(true)
+            ->default($requestedPersonId)
             ->wrapper(['class' => 'form-group col-12 mb-3'])
             ->options(fn ($query) => $query->where(function ($query) use ($currentPersonId) {
                 $query->whereDoesntHave('rfidCards', fn ($cards) => $cards->where('status', 'active'));
@@ -59,7 +72,7 @@ class RfidCardCrudController extends CrudController
         CRUD::field('card_uid')->label('Card UID')->type('text')->wrapper(['class' => 'form-group col-md-6 mb-3']);
         CRUD::field('assignment_heading')->type('custom_html')->value('<h3 class="h4 mt-2 mb-3">Assignment</h3>')
             ->wrapper(['class' => 'col-12']);
-        CRUD::field('status')->type('select_from_array')->options(RfidCard::STATUSES)->default('unassigned')
+        CRUD::field('status')->type('select_from_array')->options(RfidCard::STATUSES)->default($requestedPersonId ? 'active' : 'unassigned')
             ->wrapper(['class' => 'form-group col-md-6 mb-3']);
         CRUD::field('issued_at')->label('Issued at')->type('datetime')->wrapper(['class' => 'form-group col-md-6 mb-3']);
         CRUD::field('audit_details')->type('custom_html')
@@ -86,7 +99,40 @@ class RfidCardCrudController extends CrudController
     private function saveCard(callable $save)
     {
         try {
-            return $save();
+            return DB::transaction(function () use ($save) {
+                // Serialize requests and allocations for the same passenger.
+                if (request()->input('status') === 'active' && request()->filled('person_id')) {
+                    $data = request()->validate(['person_id' => ['required', 'integer', 'exists:persons,id']]);
+                    Person::whereKey($data['person_id'])->lockForUpdate()->firstOrFail();
+                }
+
+                $currentId = $this->crud->getCurrentEntryId();
+                $existingCard = $currentId ? RfidCard::whereKey($currentId)->lockForUpdate()->first() : null;
+                $previousStatus = $existingCard?->status;
+                $previousPersonId = $existingCard?->person_id;
+
+                $response = $save();
+                $entry = $this->crud->entry;
+                $isNewAssignment = $entry && $entry->status === 'active' && $entry->person_id
+                    && ! ($previousStatus === 'active' && $previousPersonId == $entry->person_id);
+                if ($isNewAssignment) {
+                    $cardRequest = CardRequest::pending()->where('person_id', $entry->person_id)->lockForUpdate()->first();
+                    if (! $cardRequest || ! $cardRequest->isPaymentSatisfied()) {
+                        throw ValidationException::withMessages([
+                            'person_id' => 'A pending card request with confirmed payment is required before assigning a card.',
+                        ]);
+                    }
+
+                    $cardRequest->update([
+                        'status' => 'approved',
+                        'rfid_card_id' => $entry->getKey(),
+                        'processed_by' => backpack_user()->getAuthIdentifier(),
+                        'processed_at' => now(),
+                    ]);
+                }
+
+                return $response;
+            });
         } catch (QueryException $exception) {
             $request = request();
             $currentId = $this->crud->getCurrentEntryId();

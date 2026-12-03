@@ -7,6 +7,20 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Bus card requests
+
+Run `php artisan migrate` before using this feature.
+
+- Set up an active, positive-priced pass type with code `CARD` before accepting new or replacement card requests. Its price and currency are captured on each request.
+- Passengers use **My bus card** in the sidebar to submit a request with an optional note and view its payment status. Cash is paid to BEM Transport staff; online payment is not yet available.
+- A passenger can have only one pending request and cannot request another card while they have an active card.
+- Administrators use **Bus Card Requests** (with a pending count) to review requests and record cash received, including an optional receipt reference. The amount, currency, confirmer, and confirmation time are retained.
+- A confirmed payment is required before a new card assignment, including direct assignments through **Bus cards**. Requests pending when the payment migration is applied are exempt; existing active cards are unaffected.
+- An unpaid request may be rejected. A request with a recorded payment cannot be rejected until a refund process is implemented.
+- **Allocate card** opens the existing card registration form with the passenger selected and status set to active.
+- Saving a new or existing active card for a passenger approves their pending request and records the card, administrator, and processing time in the same transaction. Existing unassigned cards can also be allocated through **Bus cards > Edit**.
+- Rejected requests stay in history; the passenger may submit a new request.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

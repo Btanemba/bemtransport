@@ -26,6 +26,8 @@ class PassTypeCrudController extends CrudController
      */
     public function setup()
     {
+        abort_unless(backpack_user()?->hasAdministratorRole(), 403);
+
         CRUD::setModel(\App\Models\PassType::class);
         CRUD::setRoute(config('backpack.base.route_prefix') . '/pass-type');
         CRUD::setEntityNameStrings('pass type', 'pass types');

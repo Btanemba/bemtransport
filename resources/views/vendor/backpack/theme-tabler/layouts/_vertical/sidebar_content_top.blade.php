@@ -6,24 +6,21 @@
             </a>
         </li>
     @else
-        <li class="nav-item dropdown d-none d-lg-block">
-            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" role="button" aria-expanded="true">
+        @php
+            $sidebarDisplayName = backpack_user()->person?->last_name ?: backpack_user()->name;
+        @endphp
+        <li class="nav-item d-none d-lg-block">
+            <span class="nav-link">
                 <span class="avatar avatar-sm rounded-circle me-2">
                     <img class="avatar avatar-sm rounded-circle bg-transparent" src="{{ backpack_avatar_url(backpack_auth()->user()) }}"
-                        alt="{{ backpack_auth()->user()->name }}" onerror="this.style.display='none'"
+                        alt="{{ $sidebarDisplayName }}" onerror="this.style.display='none'"
                         style="margin: 0;position: absolute;left: 0;z-index: 1;">
                     <span class="avatar avatar-sm rounded-circle backpack-avatar-menu-container text-center">
-                        {{ backpack_user()->getAttribute('name') ? mb_substr(backpack_user()->name, 0, 1, 'UTF-8') : 'A' }}
+                        {{ $sidebarDisplayName ? mb_substr($sidebarDisplayName, 0, 1, 'UTF-8') : 'A' }}
                     </span>
                 </span>
-                {{ backpack_user()->name }}
-            </a>
-            <div class="dropdown-menu" data-bs-popper="static">
-                <a class="dropdown-item" href="{{ route('person.my-profile') }}">
-                    <i class="nav-icon la la-user d-block"></i>
-                    {{ trans('backpack::base.my_account') }}
-                </a>
-            </div>
+                {{ $sidebarDisplayName }}
+            </span>
         </li>
     @endif
     <li class="nav-separator"></li>

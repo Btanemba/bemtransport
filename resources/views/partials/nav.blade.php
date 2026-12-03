@@ -19,12 +19,15 @@
                 </summary>
                 <div class="absolute right-0 top-full z-50 w-48 pt-3">
                     <div class="rounded-lg border border-slate-200 bg-white p-2 shadow-lg">
-                        <a href="{{ route('services') }}" class="block rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-brand-50 hover:text-brand-700" @if(request()->routeIs('services')) aria-current="page" @endif>Our Services</a>
+                        <a href="{{ route('services') }}" class="block rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-brand-50 hover:text-brand-700" @if(request()->routeIs('services')) aria-current="page" @endif>Services</a>
                         <a href="{{ route('fees') }}" class="block rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-brand-50 hover:text-brand-700" @if(request()->routeIs('fees')) aria-current="page" @endif>Fees</a>
                     </div>
                 </div>
             </details>
             <a href="{{ route('services') }}#routes" class="rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-800">View Routes</a>
+            @if (backpack_auth()->guest())
+                <a href="{{ route('backpack.auth.register') }}" class="rounded-full bg-accent-500 px-5 py-2.5 text-sm font-semibold text-slate-900 shadow-sm transition hover:bg-accent-400">Create Bus Account</a>
+            @endif
             <a href="{{ backpack_url('login') }}" class="rounded-full border border-brand-700 px-5 py-2.5 text-sm font-semibold text-brand-700 transition hover:bg-brand-50">Staff Portal</a>
         </div>
 
@@ -54,6 +57,9 @@
                 </div>
             </details>
             <a href="{{ route('services') }}#routes" class="mt-2 block rounded-lg bg-brand-700 px-3 py-2 text-center text-base font-semibold text-white">View Routes</a>
+            @if (backpack_auth()->guest())
+                <a href="{{ route('backpack.auth.register') }}" class="mt-2 block rounded-lg bg-accent-500 px-3 py-2 text-center text-base font-semibold text-slate-900">Create Bus Account</a>
+            @endif
             <a href="{{ backpack_url('login') }}" class="mt-2 block rounded-lg border border-brand-700 px-3 py-2 text-center text-base font-semibold text-brand-700">Staff Portal</a>
         </div>
     </div>

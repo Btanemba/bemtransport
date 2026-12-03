@@ -19,6 +19,8 @@ class BemRoleCrudController extends CrudController
 
     public function setup()
     {
+        abort_unless(backpack_user()?->hasAdministratorRole(), 403);
+
         CRUD::setModel(BemRole::class);
         CRUD::setRoute(config('backpack.base.route_prefix') . '/bem-role');
         CRUD::setEntityNameStrings('role', 'roles');

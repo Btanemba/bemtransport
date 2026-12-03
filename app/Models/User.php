@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class User extends Authenticatable implements MustVerifyEmail
@@ -60,5 +61,25 @@ class User extends Authenticatable implements MustVerifyEmail
     public function hasAdministratorRole(): bool
     {
         return $this->person?->bemRoles()->where('code', 'ADM')->exists() ?? false;
+    }
+
+    /**
+     * Avatar shown in the admin panel (see backpack.base.avatar_type).
+     * Uses the person's uploaded profile photo; falls back to the
+     * first-letter placeholder when there is none.
+     */
+    public function avatar(): ?string
+    {
+        $photo = $this->person?->profile_photo;
+
+        if (! $photo) {
+            return null;
+        }
+
+        try {
+            return Storage::disk('local')->temporaryUrl($photo, now()->addMinutes(5));
+        } catch (\Throwable) {
+            return null;
+        }
     }
 }

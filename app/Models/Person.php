@@ -39,6 +39,16 @@ class Person extends Model
         return $this->hasMany(RfidCard::class);
     }
 
+    public function cardRequests()
+    {
+        return $this->hasMany(CardRequest::class);
+    }
+
+    public function cardReports()
+    {
+        return $this->hasMany(CardReport::class);
+    }
+
     public function getFullNameAttribute(): string
     {
         return trim($this->first_name . ' ' . $this->last_name);

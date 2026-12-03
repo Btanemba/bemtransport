@@ -15,10 +15,11 @@ class RfidCard extends Model
         'active' => 'Active',
         'blocked' => 'Blocked',
         'lost' => 'Lost',
+        'stolen' => 'Stolen',
         'replaced' => 'Replaced',
     ];
 
-    protected $fillable = ['person_id', 'card_number', 'card_uid', 'issued_at', 'status'];
+    protected $fillable = ['person_id', 'card_number', 'card_uid', 'issued_at', 'blocked_at', 'status'];
 
     protected static function booted(): void
     {
@@ -35,12 +36,17 @@ class RfidCard extends Model
 
     protected function casts(): array
     {
-        return ['issued_at' => 'datetime'];
+        return ['issued_at' => 'datetime', 'blocked_at' => 'datetime'];
     }
 
     public function person()
     {
         return $this->belongsTo(Person::class);
+    }
+
+    public function cardReports()
+    {
+        return $this->hasMany(CardReport::class);
     }
 
     public function creator()

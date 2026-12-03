@@ -20,6 +20,7 @@ class RfidCardAuditTest extends TestCase
         $adminPerson->bemRoles()->attach($role);
         $admin = User::factory()->create(['person_id' => $adminPerson->id]);
         $passenger = Person::create(['first_name' => 'Jane', 'last_name' => 'Doe']);
+        $passenger->cardRequests()->create()->forceFill(['payment_exempt' => true])->save();
 
         $this->travelTo(now()->setDate(2026, 12, 2)->setTime(8, 30));
         $this->actingAs($admin, 'backpack')->post('/admin/rfid-card', [
@@ -89,6 +90,7 @@ class RfidCardAuditTest extends TestCase
         $adminPerson->bemRoles()->attach($role);
         $admin = User::factory()->create(['person_id' => $adminPerson->id]);
         $passenger = Person::create(['first_name' => 'Jane', 'last_name' => 'Doe']);
+        $passenger->cardRequests()->create()->forceFill(['payment_exempt' => true])->save();
         $this->actingAs($admin, 'backpack');
         $card = RfidCard::create(['card_number' => 'BEM-000001', 'card_uid' => 'A1B2C3D4', 'status' => 'unassigned']);
 

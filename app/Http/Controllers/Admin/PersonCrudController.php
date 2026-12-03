@@ -36,6 +36,15 @@ class PersonCrudController extends CrudController
         CRUD::setModel(\App\Models\Person::class);
         CRUD::setRoute(config('backpack.base.route_prefix') . '/person');
         CRUD::setEntityNameStrings('person', 'people');
+
+        // Non-admin users (e.g. passengers) may only edit their own profile:
+        // no list/create/delete/show, and no other person's edit/update URL.
+        if (! backpack_user()?->hasAdministratorRole()) {
+            CRUD::denyAccess(['list', 'create', 'delete', 'show']);
+
+            $requestedId = request()->route('id');
+            abort_if($requestedId !== null && (int) $requestedId !== (int) backpack_user()?->person_id, 403);
+        }
     }
 
     /**
@@ -296,6 +305,11 @@ class PersonCrudController extends CrudController
         return \Illuminate\Support\Facades\DB::transaction(function () {
             $response = $this->backpackUpdate();
             $this->crud->entry->bemRoles()->sync([request()->input('bem_role_id')]);
+
+            // Keep the linked user's display name in sync with the person,
+            // e.g. replacing the placeholder name set at self-registration.
+            $person = $this->crud->entry;
+            $person->user?->update(['name' => trim($person->first_name . ' ' . $person->last_name)]);
 
             return $response;
         });

@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Admin\PersonCrudController;
+use App\Http\Controllers\Admin\CardRequestCrudController;
+use App\Http\Controllers\BusCardController;
 use Illuminate\Support\Facades\Route;
 
 // --------------------------
@@ -18,12 +20,20 @@ Route::group([
     'namespace' => 'App\Http\Controllers\Admin',
 ], function () { // custom admin routes
     Route::get('my-profile', [PersonCrudController::class, 'myProfile'])->name('person.my-profile');
+    Route::get('bus-card', [BusCardController::class, 'index'])->name('bus-card.index');
+    Route::post('bus-card', [BusCardController::class, 'store'])->name('bus-card.store');
+    Route::post('bus-card/report', [BusCardController::class, 'report'])->name('bus-card.report');
+    Route::get('card-request/{id}/allocate', [CardRequestCrudController::class, 'allocate'])->name('card-request.allocate');
+    Route::get('card-request/{id}/payment', [CardRequestCrudController::class, 'showPayment'])->name('card-request.payment');
+    Route::post('card-request/{id}/payment', [CardRequestCrudController::class, 'recordPayment'])->name('card-request.payment.store');
+    Route::post('card-request/{id}/reject', [CardRequestCrudController::class, 'reject'])->name('card-request.reject');
     Route::post('person/{person}/password-invitation', [PersonCrudController::class, 'sendPasswordInvitation'])
         ->name('person.password-invitation');
     Route::crud('person', 'PersonCrudController');
     Route::crud('bem-role', 'BemRoleCrudController');
     Route::crud('pass-type', 'PassTypeCrudController');
     Route::crud('rfid-card', 'RfidCardCrudController');
+    Route::crud('card-request', 'CardRequestCrudController');
 }); // this should be the absolute last line of this file
 
 /**
