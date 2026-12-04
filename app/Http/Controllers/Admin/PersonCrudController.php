@@ -19,7 +19,9 @@ use Prologue\Alerts\Facades\Alert;
  */
 class PersonCrudController extends BaseCrudController
 {
-    use \Backpack\CRUD\app\Http\Controllers\Operations\ListOperation;
+    use \Backpack\CRUD\app\Http\Controllers\Operations\ListOperation {
+        index as protected backpackIndex;
+    }
     use \Backpack\CRUD\app\Http\Controllers\Operations\CreateOperation;
     use \Backpack\CRUD\app\Http\Controllers\Operations\UpdateOperation {
         update as protected backpackUpdate;
@@ -56,25 +58,58 @@ class PersonCrudController extends BaseCrudController
      */
     protected function setupListOperation()
     {
+        CRUD::addColumn([
+            'name' => 'custom_button',
+            'type' => 'view',
+            'view' => 'admin.buttons.custom_button',
+            'orderable' => false,
+            'searchable' => false,
+            'visibleInExport' => false,
+        ]);
+        CRUD::setListView('admin.persons.list');
+
         if ($personId = backpack_user()?->person_id) {
             CRUD::addBaseClause('where', 'persons.id', '!=', $personId);
         }
 
-        CRUD::column('first_name')->type('text');
-        CRUD::column('last_name')->type('text');
-        CRUD::column('phone')->type('text');
-        CRUD::column('date_of_birth')->type('date');
+        CRUD::column('person')->label('Person')->type('view')->view('admin.persons.column')
+            ->orderable(true)
+            ->orderLogic(fn ($query, $column, $columnDirection) => $query
+                ->orderBy('first_name', $columnDirection)
+                ->orderBy('last_name', $columnDirection))
+            ->searchLogic(function ($query, $column, $searchTerm) {
+                $query->orWhere('first_name', 'like', '%' . $searchTerm . '%')
+                    ->orWhere('last_name', 'like', '%' . $searchTerm . '%')
+                    ->orWhere('phone', 'like', '%' . $searchTerm . '%');
+            });
+        CRUD::column('date_of_birth')->label('Date of birth')->type('date');
         CRUD::column('gender')->type('select_from_array')
             ->options(['male' => 'Male', 'female' => 'Female', 'other' => 'Other']);
-        CRUD::column('bemRoles')->label('Role')->type('select_multiple')
-            ->entity('bemRoles')->model(BemRole::class)->attribute('name');
-        CRUD::column('account_status')->label('Account')->type('select_from_array')
-            ->options(Person::STATUSES);
-        CRUD::column('profile_photo')->label('Photo')->type('image')
-            ->disk('local')->temporary(true)->expiration(5)->height('48px')->width('48px');
+        CRUD::column('bemRoles')->label('Role')->type('view')->view('admin.persons.column')
+            ->orderable(false)->searchLogic(false);
+        CRUD::column('account_status')->label('Account')->type('view')->view('admin.persons.column');
         CRUD::with('bemRoles');
         CRUD::addButton('top', 'create', 'view', 'admin.buttons.create-person');
         CRUD::addButton('line', 'review_account', 'view', 'admin.buttons.review-account');
+           $this->crud->removeButton('preview');
+        $this->crud->removeButton('update');
+        $this->crud->removeButton('revisions');
+        $this->crud->removeButton('delete');
+        $this->crud->removeButton('show');
+    }
+
+    public function index()
+    {
+        $peopleQuery = Person::query();
+        if ($personId = backpack_user()?->person_id) {
+            $peopleQuery->whereKeyNot($personId);
+        }
+        $statusCounts = $peopleQuery
+            ->selectRaw('account_status, count(*) as total')
+            ->groupBy('account_status')
+            ->pluck('total', 'account_status');
+
+        return $this->backpackIndex()->with(compact('statusCounts'));
     }
 
     /**
@@ -199,6 +234,10 @@ class PersonCrudController extends BaseCrudController
     protected function setupUpdateOperation()
     {
         $this->setupCreateOperation();
+
+        if (! backpack_user()?->hasAdministratorRole()) {
+            CRUD::setOperationSetting('backToAllEntriesUrl', route('account.status'));
+        }
 
         $person = $this->crud->getCurrentEntry();
 

@@ -7,6 +7,7 @@ use App\Models\Person;
 use App\Models\User;
 use App\Notifications\AccountStatusUpdated;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
@@ -29,6 +30,26 @@ class AccountApprovalTest extends TestCase
         return User::factory()->create(['person_id' => $person->id]);
     }
 
+    private function profileData(int $roleId): array
+    {
+        return [
+            'first_name' => 'New',
+            'last_name' => 'Rider',
+            'phone' => '0770000001',
+            'date_of_birth' => '1990-01-01',
+            'gender' => 'female',
+            'address' => 'Main Street',
+            'number' => '1',
+            'city' => 'Monrovia',
+            'county' => 'Montserrado',
+            'identification_type' => 'national_id',
+            'national_id' => 'NATIONAL-123',
+            'profile_photo' => UploadedFile::fake()->image('photo.jpg'),
+            'bem_role_id' => $roleId,
+            '_save_action' => 'save_and_back',
+        ];
+    }
+
     public function test_self_registration_creates_a_pending_account(): void
     {
         Notification::fake();
@@ -42,6 +63,42 @@ class AccountApprovalTest extends TestCase
 
         $person = User::where('email', 'newrider@example.com')->first()->person;
         $this->assertSame(Person::STATUS_PENDING, $person->account_status);
+    }
+
+    public function test_completing_a_registered_profile_redirects_to_account_status(): void
+    {
+        Notification::fake();
+        Storage::fake('local');
+        config(['backpack.base.registration_open' => true]);
+        $this->post(route('backpack.auth.register'), [
+            'email' => 'newrider@example.com',
+            'password' => 'secret123',
+            'password_confirmation' => 'secret123',
+        ]);
+        $user = User::where('email', 'newrider@example.com')->firstOrFail();
+        $user->forceFill(['email_verified_at' => now()])->save();
+
+        $this->actingAs($user, 'backpack')->put(route('person.update', $user->person_id), [
+            ...$this->profileData($user->person->bemRoles()->firstOrFail()->id),
+            '_http_referrer' => route('backpack.auth.register'),
+        ])->assertSessionDoesntHaveErrors()->assertRedirect(route('account.status'));
+
+        $this->assertSame('0770000001', $user->person->fresh()->phone);
+        $this->actingAs($user->fresh(), 'backpack')->get(route('account.status'))
+            ->assertOk()->assertSee('Your account is under review');
+    }
+
+    public function test_admin_profile_updates_keep_the_referrer_redirect(): void
+    {
+        Storage::fake('local');
+        $admin = $this->userWithRole('ADM', Person::STATUS_APPROVED);
+        $user = $this->userWithRole();
+        $referrer = backpack_url('person');
+
+        $this->actingAs($admin, 'backpack')->put(route('person.update', $user->person_id), [
+            ...$this->profileData($user->person->bemRoles()->firstOrFail()->id),
+            '_http_referrer' => $referrer,
+        ])->assertSessionDoesntHaveErrors()->assertRedirect($referrer);
     }
 
     public function test_admin_created_people_are_approved_by_default(): void

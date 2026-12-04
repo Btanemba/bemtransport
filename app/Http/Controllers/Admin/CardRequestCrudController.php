@@ -37,6 +37,7 @@ class CardRequestCrudController extends BaseCrudController
 
     protected function setupListOperation()
     {
+     
         $month = $this->selectedMonth();
         CRUD::setListView('admin.card-requests.list');
         CRUD::addBaseClause('where', 'card_requests.created_at', '>=', $month);
@@ -61,6 +62,11 @@ class CardRequestCrudController extends BaseCrudController
         CRUD::addButton('line', 'record_card_payment', 'view', 'admin.buttons.record-card-payment');
         CRUD::addButton('line', 'allocate_card', 'view', 'admin.buttons.allocate-card');
         CRUD::addButton('line', 'reject_request', 'view', 'admin.buttons.reject-card-request');
+        $this->crud->removeButton('preview');
+        $this->crud->removeButton('update');
+        $this->crud->removeButton('revisions');
+        $this->crud->removeButton('delete');
+        $this->crud->removeButton('show');
     }
 
     public function index()

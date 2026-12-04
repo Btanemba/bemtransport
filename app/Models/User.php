@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
+use App\Support\ProfilePhoto;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class User extends Authenticatable implements MustVerifyEmail
@@ -76,10 +76,6 @@ class User extends Authenticatable implements MustVerifyEmail
             return null;
         }
 
-        try {
-            return Storage::disk('local')->temporaryUrl($photo, now()->addMinutes(5));
-        } catch (\Throwable) {
-            return null;
-        }
+        return ProfilePhoto::temporaryUrl($photo);
     }
 }

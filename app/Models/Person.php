@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\ProfilePhoto;
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
 use Illuminate\Database\Eloquent\Model;
 
@@ -52,6 +53,33 @@ class Person extends Model
     protected $casts = [
         'status_reviewed_at' => 'datetime',
     ];
+
+    protected ?string $profilePhotoBeforeSave = null;
+
+    protected static function booted(): void
+    {
+        static::saving(function (Person $person) {
+            $person->profilePhotoBeforeSave = $person->getOriginal('profile_photo');
+        });
+
+        static::saved(function (Person $person) {
+            $currentPhoto = $person->profile_photo;
+
+            if ($person->profilePhotoBeforeSave !== $currentPhoto) {
+                ProfilePhoto::deleteThumbnail($person->profilePhotoBeforeSave);
+
+                if ($currentPhoto) {
+                    ProfilePhoto::generateThumbnail($currentPhoto);
+                }
+            }
+
+            $person->profilePhotoBeforeSave = null;
+        });
+
+        static::deleting(function (Person $person) {
+            ProfilePhoto::deleteThumbnail($person->profile_photo);
+        });
+    }
 
     public function bemRoles()
     {

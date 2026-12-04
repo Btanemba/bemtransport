@@ -1,6 +1,6 @@
 @if ($column['name'] === 'photo')
     @if ($entry->person?->profile_photo)
-        <img class="request-avatar" src="{{ Storage::disk('local')->temporaryUrl($entry->person->profile_photo, now()->addMinutes(5)) }}" alt="">
+        <img class="request-avatar" src="{{ \App\Support\ProfilePhoto::temporaryUrl($entry->person->profile_photo) }}" width="44" height="44" loading="lazy" decoding="async" alt="">
     @else
         <span class="request-avatar request-avatar--initial" aria-hidden="true">{{ mb_strtoupper(mb_substr($entry->person?->first_name ?: '?', 0, 1)) }}</span>
     @endif

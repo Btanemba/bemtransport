@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Requests\PassTypeRequest;
+use App\Models\PassType;
 use Backpack\CRUD\app\Library\CrudPanel\CrudPanelFacade as CRUD;
 
 /**
@@ -12,7 +13,9 @@ use Backpack\CRUD\app\Library\CrudPanel\CrudPanelFacade as CRUD;
  */
 class PassTypeCrudController extends BaseCrudController
 {
-    use \Backpack\CRUD\app\Http\Controllers\Operations\ListOperation;
+    use \Backpack\CRUD\app\Http\Controllers\Operations\ListOperation {
+        index as protected backpackIndex;
+    }
     use \Backpack\CRUD\app\Http\Controllers\Operations\CreateOperation;
     use \Backpack\CRUD\app\Http\Controllers\Operations\UpdateOperation;
     use \Backpack\CRUD\app\Http\Controllers\Operations\DeleteOperation;
@@ -40,12 +43,37 @@ class PassTypeCrudController extends BaseCrudController
      */
     protected function setupListOperation()
     {
+        CRUD::setListView('admin.pass-types.list');
+        CRUD::addColumn([
+            'name' => 'custom_button',
+            'label' => 'Actions',
+            'type' => 'view',
+            'view' => 'admin.buttons.custom_button',
+            'orderable' => false,
+            'searchable' => false,
+            'visibleInExport' => false,
+        ]);
         CRUD::column('name')->type('text');
         CRUD::column('code')->type('text');
         CRUD::column('price')->type('number')->decimals(2);
         CRUD::column('currency')->type('text');
         CRUD::column('duration_hours')->label('Duration (hours)')->type('number');
         CRUD::column('is_active')->label('Active')->type('boolean');
+        $this->crud->removeButton('preview');
+        $this->crud->removeButton('update');
+        $this->crud->removeButton('revisions');
+        $this->crud->removeButton('delete');
+        $this->crud->removeButton('show');
+    }
+
+    public function index()
+    {
+        $statusCounts = PassType::query()
+            ->selectRaw('is_active, count(*) as total')
+            ->groupBy('is_active')
+            ->pluck('total', 'is_active');
+
+        return $this->backpackIndex()->with(compact('statusCounts'));
     }
 
     /**

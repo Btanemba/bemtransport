@@ -2,7 +2,7 @@
     $field['wrapper'] = $field['wrapper'] ?? [];
     $field['wrapper']['data-init-function'] = 'bpFieldInitPersonPhoto';
     $photoUrl = !empty($field['value'])
-        ? \Storage::disk($field['disk'])->temporaryUrl(($field['prefix'] ?? '').$field['value'], now()->addMinutes($field['expiration']))
+        ? \App\Support\ProfilePhoto::temporaryUrl(($field['prefix'] ?? '').$field['value'], (int) $field['expiration'])
         : '';
 @endphp
 

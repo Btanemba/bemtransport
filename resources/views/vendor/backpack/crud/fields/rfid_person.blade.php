@@ -3,7 +3,6 @@
     $field['wrapper']['data-init-function'] = 'bpFieldInitRfidPerson';
     $currentValue = old_empty_or_null($field['name'], '') ?? $field['value'] ?? $field['default'] ?? '';
     $people = call_user_func($field['options'], $field['model']::query());
-    $photoDisk = \Storage::disk('local');
 @endphp
 
 @include('crud::fields.inc.wrapper_start')
@@ -13,7 +12,7 @@
         @foreach ($people as $person)
             <option value="{{ $person->getKey() }}"
                 data-name="{{ $person->{$field['attribute']} }}"
-                data-photo="{{ $person->profile_photo && $photoDisk instanceof \Illuminate\Filesystem\FilesystemAdapter ? $photoDisk->temporaryUrl($person->profile_photo, now()->addHour()) : '' }}"
+                data-photo="{{ \App\Support\ProfilePhoto::temporaryUrl($person->profile_photo, 60) }}"
                 @selected((string) $currentValue === (string) $person->getKey())>{{ $person->{$field['attribute']} }}</option>
         @endforeach
     </select>
