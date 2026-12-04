@@ -11,10 +11,12 @@ return [
     | This will show the Register button on the login page and allow access to the
     | Register functions in AuthController.
     |
-    | By default the registration is open only on localhost.
+    | Registration is open by default because passengers self-register
+    | through the public "Create Bus Account" buttons. Set
+    | BACKPACK_REGISTRATION_OPEN=false to close it temporarily.
     */
 
-    'registration_open' => env('BACKPACK_REGISTRATION_OPEN', env('APP_ENV') === 'local'),
+    'registration_open' => env('BACKPACK_REGISTRATION_OPEN', true),
 
     /*
     |--------------------------------------------------------------------------

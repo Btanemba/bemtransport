@@ -26,7 +26,7 @@
                     </a>
                     @if (backpack_auth()->guest())
                         <a href="{{ route('backpack.auth.register') }}" class="rounded-full bg-white px-7 py-3 text-sm font-semibold text-brand-800 shadow-lg transition hover:bg-brand-50">
-                            CreateBus Account
+                            Create Bus Account
                         </a>
                     @endif
                     <a href="{{ route('about') }}" class="rounded-full border border-white/30 px-7 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
