@@ -7,6 +7,12 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Passenger account approval
+
+Run `php artisan migrate` before using this feature. Existing and administrator-created accounts remain approved; new self-registered passengers must complete their profile and await review.
+
+Administrators can select **Review account** in People to inspect the passenger's ID or passport number and open the uploaded identification document. They can approve the account, request more information, ask the passenger to visit the office, or reject the application, with an optional message. Status changes are emailed to the passenger; configure mail delivery to enable notifications. Passengers asked for more information can update their profile, which returns the account to pending review. Only approved passengers can access dashboard services and request a bus card.
+
 ## Bus card requests
 
 Run `php artisan migrate` before using this feature.
@@ -15,6 +21,7 @@ Run `php artisan migrate` before using this feature.
 - Passengers use **My bus card** in the sidebar to submit a request with an optional note and view its payment status. Cash is paid to BEM Transport staff; online payment is not yet available.
 - A passenger can have only one pending request and cannot request another card while they have an active card.
 - Administrators use **Bus Card Requests** (with a pending count) to review requests and record cash received, including an optional receipt reference. The amount, currency, confirmer, and confirmation time are retained.
+- The card requests list defaults to the current month; select another month to review older requests. Request counts use the request date, while the cash summary includes confirmed cash payments by payment date, grouped by currency.
 - A confirmed payment is required before a new card assignment, including direct assignments through **Bus cards**. Requests pending when the payment migration is applied are exempt; existing active cards are unaffected.
 - An unpaid request may be rejected. A request with a recorded payment cannot be rejected until a refund process is implemented.
 - **Allocate card** opens the existing card registration form with the passenger selected and status set to active.

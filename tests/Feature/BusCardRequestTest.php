@@ -8,6 +8,7 @@ use App\Models\PassType;
 use App\Models\Person;
 use App\Models\RfidCard;
 use App\Models\User;
+use Illuminate\Support\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -138,6 +139,68 @@ class BusCardRequestTest extends TestCase
         $this->actingAs($passenger, 'backpack')->get(route('bus-card.index'))->assertOk()->assertSee('Rejected');
         $this->post(route('bus-card.store'))->assertSessionHasNoErrors();
         $this->assertSame(2, $passenger->person->cardRequests()->count());
+    }
+
+    public function test_requests_default_to_the_current_month_and_can_be_filtered_by_month(): void
+    {
+        $this->travelTo(Carbon::parse('2026-12-15 12:00:00'));
+        $admin = $this->userWithRole('ADM');
+        $november = $this->userWithRole()->person->cardRequests()->create(['note' => 'November request']);
+        $november->forceFill(['created_at' => '2026-11-30 23:59:59'])->save();
+        $december = $this->userWithRole()->person->cardRequests()->create(['note' => 'December request']);
+        $december->forceFill(['created_at' => '2026-12-01 00:00:00'])->save();
+        $january = $this->userWithRole()->person->cardRequests()->create(['note' => 'January request']);
+        $january->forceFill(['created_at' => '2027-01-01 00:00:00'])->save();
+
+        $this->actingAs($admin, 'backpack')->get(backpack_url('card-request'))
+            ->assertOk()->assertSee('Requests in December 2026')->assertSee('value="2026-12"', false)
+            ->assertSee('.requests-hero', false);
+        $this->post(backpack_url('card-request/search'), ['draw' => 1, 'start' => 0, 'length' => 10])
+            ->assertOk()->assertSee('December request')->assertDontSee('November request')->assertDontSee('January request');
+        $this->get(backpack_url('card-request') . '?month=2026-11')
+            ->assertOk()->assertSee('Requests in November 2026');
+        $this->post(backpack_url('card-request/search') . '?month=2026-11', ['draw' => 1, 'start' => 0, 'length' => 10])
+            ->assertOk()->assertSee('November request')->assertDontSee('December request');
+        $this->post(backpack_url('card-request/search') . '?month=2026-12', [
+            'draw' => 1, 'start' => 0, 'length' => 10, 'search' => ['value' => 'November request'],
+        ])->assertOk()->assertDontSee('November request')->assertDontSee('December request');
+        $this->travelTo(Carbon::parse('2027-01-15 12:00:00'));
+        $this->post(backpack_url('card-request/search'), ['draw' => 1, 'start' => 0, 'length' => 10])
+            ->assertOk()->assertSee('January request')->assertDontSee('December request');
+        $this->get(backpack_url('card-request') . '?month=2026-13')->assertSessionHasErrors('month');
+    }
+
+    public function test_monthly_cash_totals_use_payment_dates_and_keep_currencies_separate(): void
+    {
+        $this->travelTo(Carbon::parse('2026-12-15 12:00:00'));
+        $admin = $this->userWithRole('ADM');
+        $olderRequest = $this->userWithRole()->person->cardRequests()->create();
+        $olderRequest->forceFill(['created_at' => '2026-11-01 10:00:00'])->save();
+        $olderRequest->payment()->create([
+            'amount' => '7.00', 'currency' => 'USD', 'method' => 'cash', 'status' => 'confirmed',
+            'confirmed_by' => $admin->id, 'confirmed_at' => '2026-12-01 00:00:00',
+        ]);
+        $decemberRequest = $this->userWithRole()->person->cardRequests()->create();
+        $decemberRequest->payment()->create([
+            'amount' => '500.00', 'currency' => 'LRD', 'method' => 'cash', 'status' => 'confirmed',
+            'confirmed_by' => $admin->id, 'confirmed_at' => '2026-12-31 23:59:59',
+        ]);
+        $laterPayment = $this->userWithRole()->person->cardRequests()->create();
+        $laterPayment->payment()->create([
+            'amount' => '99.00', 'currency' => 'USD', 'method' => 'cash', 'status' => 'confirmed',
+            'confirmed_by' => $admin->id, 'confirmed_at' => '2027-01-01 00:00:00',
+        ]);
+        $unconfirmed = $this->userWithRole()->person->cardRequests()->create();
+        $unconfirmed->payment()->create([
+            'amount' => '50.00', 'currency' => 'USD', 'method' => 'cash', 'status' => 'pending',
+            'confirmed_by' => $admin->id, 'confirmed_at' => '2026-12-10 12:00:00',
+        ]);
+
+        $this->actingAs($admin, 'backpack')->get(backpack_url('card-request') . '?month=2026-12')
+            ->assertOk()->assertSee('USD 7.00')->assertSee('LRD 500.00')->assertDontSee('USD 99.00')->assertDontSee('USD 57.00')
+            ->assertSee('Confirmed cash payments by payment date');
+        $this->get(backpack_url('card-request') . '?month=2027-01')
+            ->assertOk()->assertSee('USD 99.00')->assertDontSee('USD 7.00');
     }
 
     public function test_allocation_prefills_passenger_and_active_save_approves_only_their_request(): void

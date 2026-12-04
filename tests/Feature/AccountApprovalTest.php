@@ -1,0 +1,193 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\BemRole;
+use App\Models\Person;
+use App\Models\User;
+use App\Notifications\AccountStatusUpdated;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
+
+class AccountApprovalTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private function userWithRole(string $code = 'PSG', string $accountStatus = Person::STATUS_PENDING): User
+    {
+        $person = Person::create([
+            'first_name' => $code === 'ADM' ? 'Administrator' : 'Passenger',
+            'last_name' => 'Rider',
+            'phone' => fake()->unique()->numerify('077#######'),
+        ]);
+        $person->forceFill(['account_status' => $accountStatus])->save();
+        $role = BemRole::firstOrCreate(['code' => $code], ['name' => $code, 'description' => '']);
+        $person->bemRoles()->attach($role);
+
+        return User::factory()->create(['person_id' => $person->id]);
+    }
+
+    public function test_self_registration_creates_a_pending_account(): void
+    {
+        Notification::fake();
+        config(['backpack.base.registration_open' => true]);
+
+        $this->post(route('backpack.auth.register'), [
+            'email' => 'newrider@example.com',
+            'password' => 'secret123',
+            'password_confirmation' => 'secret123',
+        ]);
+
+        $person = User::where('email', 'newrider@example.com')->first()->person;
+        $this->assertSame(Person::STATUS_PENDING, $person->account_status);
+    }
+
+    public function test_admin_created_people_are_approved_by_default(): void
+    {
+        $person = Person::create(['first_name' => 'Jane', 'last_name' => 'Doe', 'phone' => '0770000001']);
+
+        $this->assertSame(Person::STATUS_APPROVED, $person->account_status);
+    }
+
+    public function test_pending_passenger_is_kept_on_the_status_page(): void
+    {
+        $user = $this->userWithRole();
+
+        $this->actingAs($user, 'backpack')->get(route('backpack.dashboard'))
+            ->assertRedirect(route('account.status'));
+        $this->get(route('bus-card.index'))->assertRedirect(route('account.status'));
+        $this->get(route('account.status'))->assertOk()->assertSee('Your account is under review');
+        $this->post(route('bus-card.store'), ['note' => 'Please'])->assertForbidden();
+    }
+
+    public function test_approved_passenger_has_full_dashboard_access(): void
+    {
+        $user = $this->userWithRole('PSG', Person::STATUS_APPROVED);
+
+        $this->actingAs($user, 'backpack')->get(route('backpack.dashboard'))->assertOk();
+        // Approved users are sent away from the status page.
+        $this->get(route('account.status'))->assertRedirect(route('backpack.dashboard'));
+    }
+
+    public function test_non_passengers_are_never_gated_by_account_status(): void
+    {
+        $admin = $this->userWithRole('ADM', Person::STATUS_PENDING);
+
+        $this->actingAs($admin, 'backpack')->get(route('backpack.dashboard'))->assertOk();
+    }
+
+    public function test_admin_can_update_the_account_status_and_the_passenger_is_notified(): void
+    {
+        Notification::fake();
+        $admin = $this->userWithRole('ADM', Person::STATUS_APPROVED);
+        $user = $this->userWithRole();
+
+        $this->actingAs($admin, 'backpack')
+            ->get(route('person.account-status.review', $user->person_id))
+            ->assertOk()->assertSee('Review account');
+
+        $this->post(route('person.account-status', $user->person_id), [
+            'account_status' => Person::STATUS_APPROVED,
+            'status_note' => 'Welcome aboard!',
+        ])->assertRedirect(backpack_url('person'));
+
+        $person = $user->person->fresh();
+        $this->assertSame(Person::STATUS_APPROVED, $person->account_status);
+        $this->assertSame('Welcome aboard!', $person->status_note);
+        $this->assertSame($admin->id, $person->status_reviewed_by);
+        $this->assertNotNull($person->status_reviewed_at);
+        Notification::assertSentTo($user, AccountStatusUpdated::class);
+    }
+
+    public function test_admin_can_review_identity_details_and_the_private_document(): void
+    {
+        Storage::fake('local');
+        Storage::disk('local')->put('person-id-documents/example.pdf', 'identification document');
+        $admin = $this->userWithRole('ADM', Person::STATUS_APPROVED);
+        $user = $this->userWithRole();
+        $user->person->update([
+            'national_id' => 'NATIONAL-123',
+            'passport_number' => 'PASSPORT-456',
+            'id_document' => 'person-id-documents/example.pdf',
+        ]);
+
+        $this->actingAs($admin, 'backpack')
+            ->get(route('person.account-status.review', $user->person_id))
+            ->assertOk()->assertSee('NATIONAL-123')->assertSee('PASSPORT-456')
+            ->assertSee(route('person.identification-document', $user->person_id))
+            ->assertSee('Select a decision')->assertSee('More Information Needed');
+        $this->get(route('person.identification-document', $user->person_id))
+            ->assertOk()->assertHeader('Cache-Control', 'no-store, private')
+            ->assertStreamedContent('identification document');
+
+        $this->actingAs($user, 'backpack')
+            ->get(route('person.identification-document', $user->person_id))
+            ->assertRedirect(route('account.status'));
+        $user->person->forceFill(['account_status' => Person::STATUS_APPROVED])->save();
+        $this->actingAs($user->fresh(), 'backpack')
+            ->get(route('person.identification-document', $user->person_id))
+            ->assertForbidden();
+    }
+
+    public function test_review_shows_missing_identity_information(): void
+    {
+        $admin = $this->userWithRole('ADM', Person::STATUS_APPROVED);
+        $user = $this->userWithRole();
+
+        $this->actingAs($admin, 'backpack')->get(route('person.account-status.review', $user->person_id))
+            ->assertOk()->assertSee('Not provided')->assertSee('No document uploaded')
+            ->assertDontSee(route('person.identification-document', $user->person_id));
+        $this->get(route('person.identification-document', $user->person_id))->assertNotFound();
+    }
+
+    public function test_pending_accounts_cannot_bypass_approval_with_ajax(): void
+    {
+        $user = $this->userWithRole();
+        $user->person->update(['phone' => null]);
+
+        $this->actingAs($user, 'backpack')
+            ->withHeader('X-Requested-With', 'XMLHttpRequest')
+            ->post(route('bus-card.store'))
+            ->assertForbidden();
+        $this->assertDatabaseMissing('card_requests', ['person_id' => $user->person_id]);
+    }
+
+    public function test_non_admins_cannot_review_or_update_account_status(): void
+    {
+        $user = $this->userWithRole('PSG', Person::STATUS_APPROVED);
+        $other = $this->userWithRole();
+
+        $this->actingAs($user, 'backpack')
+            ->get(route('person.account-status.review', $other->person_id))->assertForbidden();
+        $this->post(route('person.account-status', $other->person_id), [
+            'account_status' => Person::STATUS_APPROVED,
+        ])->assertForbidden();
+        $this->assertSame(Person::STATUS_PENDING, $other->person->fresh()->account_status);
+    }
+
+    public function test_more_info_status_keeps_the_profile_editable_and_shows_the_note(): void
+    {
+        $user = $this->userWithRole('PSG', Person::STATUS_MORE_INFO);
+        $user->person->forceFill(['status_note' => 'Please upload a clearer ID photo.'])->save();
+
+        $this->actingAs($user, 'backpack')->get(route('account.status'))
+            ->assertOk()->assertSee('More information needed')->assertSee('Please upload a clearer ID photo.');
+        $this->get(backpack_url('person/' . $user->person_id . '/edit'))->assertOk();
+        // Other pages are still gated.
+        $this->get(route('bus-card.index'))->assertRedirect(route('account.status'));
+    }
+
+    public function test_rejected_passenger_only_sees_the_rejection_page(): void
+    {
+        $user = $this->userWithRole('PSG', Person::STATUS_REJECTED);
+
+        $this->actingAs($user, 'backpack')->get(route('backpack.dashboard'))
+            ->assertRedirect(route('account.status'));
+        $this->get(route('account.status'))->assertOk()->assertSee('Your account was not approved');
+        // The profile is not editable once rejected.
+        $this->get(backpack_url('person/' . $user->person_id . '/edit'))
+            ->assertRedirect(route('account.status'));
+    }
+}

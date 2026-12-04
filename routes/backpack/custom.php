@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\PersonCrudController;
 use App\Http\Controllers\Admin\CardRequestCrudController;
+use App\Http\Controllers\AccountStatusController;
 use App\Http\Controllers\BusCardController;
 use Illuminate\Support\Facades\Route;
 
@@ -20,6 +21,7 @@ Route::group([
     'namespace' => 'App\Http\Controllers\Admin',
 ], function () { // custom admin routes
     Route::get('my-profile', [PersonCrudController::class, 'myProfile'])->name('person.my-profile');
+    Route::get('account-status', [AccountStatusController::class, 'index'])->name('account.status');
     Route::get('bus-card', [BusCardController::class, 'index'])->name('bus-card.index');
     Route::post('bus-card', [BusCardController::class, 'store'])->name('bus-card.store');
     Route::post('bus-card/report', [BusCardController::class, 'report'])->name('bus-card.report');
@@ -29,6 +31,12 @@ Route::group([
     Route::post('card-request/{id}/reject', [CardRequestCrudController::class, 'reject'])->name('card-request.reject');
     Route::post('person/{person}/password-invitation', [PersonCrudController::class, 'sendPasswordInvitation'])
         ->name('person.password-invitation');
+    Route::get('person/{person}/account-status', [PersonCrudController::class, 'reviewAccountStatus'])
+        ->name('person.account-status.review');
+    Route::get('person/{person}/identification-document', [PersonCrudController::class, 'reviewIdentificationDocument'])
+        ->name('person.identification-document');
+    Route::post('person/{person}/account-status', [PersonCrudController::class, 'updateAccountStatus'])
+        ->name('person.account-status');
     Route::crud('person', 'PersonCrudController');
     Route::crud('bem-role', 'BemRoleCrudController');
     Route::crud('pass-type', 'PassTypeCrudController');

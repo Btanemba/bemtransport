@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Models\CardRequest;
+use App\Models\CardPayment;
 use App\Models\Person;
 use Backpack\CRUD\app\Library\CrudPanel\CrudPanelFacade as CRUD;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -12,7 +14,18 @@ use Prologue\Alerts\Facades\Alert;
 
 class CardRequestCrudController extends BaseCrudController
 {
-    use \Backpack\CRUD\app\Http\Controllers\Operations\ListOperation;
+    use \Backpack\CRUD\app\Http\Controllers\Operations\ListOperation {
+        index as protected backpackIndex;
+    }
+
+    private function selectedMonth(): Carbon
+    {
+        $data = request()->validate(['month' => ['nullable', 'date_format:Y-m']]);
+
+        return isset($data['month'])
+            ? Carbon::createFromFormat('Y-m', $data['month'])->startOfMonth()
+            : now()->startOfMonth();
+    }
 
     public function setup()
     {
@@ -24,18 +37,19 @@ class CardRequestCrudController extends BaseCrudController
 
     protected function setupListOperation()
     {
+        $month = $this->selectedMonth();
+        CRUD::setListView('admin.card-requests.list');
+        CRUD::addBaseClause('where', 'card_requests.created_at', '>=', $month);
+        CRUD::addBaseClause('where', 'card_requests.created_at', '<', $month->copy()->addMonth());
         CRUD::orderBy('created_at', 'desc');
         CRUD::column('last_name')->label('Last name')->type('select')->entity('person')->model(Person::class)->attribute('last_name');
         CRUD::column('first_name')->label('First name')->type('select')->entity('person')->model(Person::class)->attribute('first_name');
-        CRUD::column('photo')->label('Photo')->type('image')
-            ->value(fn ($entry) => $entry->person?->profile_photo)
-            ->disk('local')->temporary(true)->expiration(5)->height('48px')->width('48px')
+        CRUD::column('photo')->label('Photo')->type('view')->view('admin.card-requests.column')
             ->orderable(false)->searchLogic(false);
         CRUD::column('note')->label('Note')->type('textarea')->limit(1000);
         CRUD::column('created_at')->label('Requested')->type('datetime');
-        CRUD::column('status')->type('select_from_array')->options(CardRequest::STATUSES);
-        CRUD::column('payment_status')->label('Payment')->type('text')
-            ->value(fn ($entry) => $entry->payment_exempt ? 'Exempt (existing request)' : ($entry->isPaymentSatisfied() ? 'Paid' : 'Unpaid'))
+        CRUD::column('status')->type('view')->view('admin.card-requests.column');
+        CRUD::column('payment_status')->label('Payment')->type('view')->view('admin.card-requests.column')
             ->orderable(false)->searchLogic(false);
         CRUD::column('fee')->label('Card fee')->type('text')
             ->value(fn ($entry) => $entry->fee_amount === null ? '-' : $entry->fee_currency . ' ' . $entry->fee_amount)
@@ -47,6 +61,27 @@ class CardRequestCrudController extends BaseCrudController
         CRUD::addButton('line', 'record_card_payment', 'view', 'admin.buttons.record-card-payment');
         CRUD::addButton('line', 'allocate_card', 'view', 'admin.buttons.allocate-card');
         CRUD::addButton('line', 'reject_request', 'view', 'admin.buttons.reject-card-request');
+    }
+
+    public function index()
+    {
+        $month = $this->selectedMonth();
+        $end = $month->copy()->addMonth();
+        $counts = CardRequest::where('created_at', '>=', $month)
+            ->where('created_at', '<', $end)
+            ->selectRaw('status, count(*) as total')
+            ->groupBy('status')
+            ->pluck('total', 'status');
+        $cashTotals = CardPayment::where('method', 'cash')
+            ->where('status', 'confirmed')
+            ->where('confirmed_at', '>=', $month)
+            ->where('confirmed_at', '<', $end)
+            ->selectRaw('currency, sum(amount) as total')
+            ->groupBy('currency')
+            ->orderBy('currency')
+            ->get();
+
+        return $this->backpackIndex()->with(compact('month', 'counts', 'cashTotals'));
     }
 
     public function allocate($id)

@@ -123,6 +123,7 @@ return [
         App\Http\Middleware\CheckIfAdmin::class,
         App\Http\Middleware\RestrictAccountPagesToAdmins::class,
         App\Http\Middleware\EnsureProfileComplete::class,
+        App\Http\Middleware\EnsureAccountApproved::class,
         \Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull::class,
         \Backpack\CRUD\app\Http\Middleware\AuthenticateSession::class,
         // \Backpack\CRUD\app\Http\Middleware\UseBackpackAuthGuardInsteadOfDefaultAuthGuard::class,

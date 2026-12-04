@@ -5,9 +5,11 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Requests\PersonRequest;
 use App\Models\BemRole;
 use App\Models\Person;
+use App\Notifications\AccountStatusUpdated;
 use App\Notifications\SetPasswordInvitation;
 use Backpack\CRUD\app\Library\CrudPanel\CrudPanelFacade as CRUD;
 use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Facades\Storage;
 use Prologue\Alerts\Facades\Alert;
 
 /**
@@ -66,10 +68,13 @@ class PersonCrudController extends BaseCrudController
             ->options(['male' => 'Male', 'female' => 'Female', 'other' => 'Other']);
         CRUD::column('bemRoles')->label('Role')->type('select_multiple')
             ->entity('bemRoles')->model(BemRole::class)->attribute('name');
+        CRUD::column('account_status')->label('Account')->type('select_from_array')
+            ->options(Person::STATUSES);
         CRUD::column('profile_photo')->label('Photo')->type('image')
             ->disk('local')->temporary(true)->expiration(5)->height('48px')->width('48px');
         CRUD::with('bemRoles');
         CRUD::addButton('top', 'create', 'view', 'admin.buttons.create-person');
+        CRUD::addButton('line', 'review_account', 'view', 'admin.buttons.review-account');
     }
 
     /**
@@ -226,6 +231,60 @@ class PersonCrudController extends BaseCrudController
         return redirect(url($this->crud->route . '/' . $person->getKey() . '/edit'));
     }
 
+    public function reviewAccountStatus(Person $person)
+    {
+        abort_unless(backpack_user()?->hasAdministratorRole(), 403);
+
+        return view('admin.persons.account-status', [
+            'person' => $person->load('statusReviewedBy'),
+            'statuses' => Person::STATUSES,
+        ]);
+    }
+
+    public function reviewIdentificationDocument(Person $person)
+    {
+        abort_unless(backpack_user()?->hasAdministratorRole(), 403);
+        abort_unless($person->id_document && Storage::disk('local')->exists($person->id_document), 404);
+
+        return Storage::disk('local')->response($person->id_document, null, [
+            'Cache-Control' => 'private, no-store',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
+
+    public function updateAccountStatus(\Illuminate\Http\Request $request, Person $person)
+    {
+        abort_unless(backpack_user()?->hasAdministratorRole(), 403);
+
+        $data = $request->validate([
+            'account_status' => ['required', \Illuminate\Validation\Rule::in(array_keys(Person::STATUSES))],
+            'status_note' => ['nullable', 'string', 'max:1000'],
+        ]);
+
+        $person->forceFill([
+            'account_status' => $data['account_status'],
+            'status_note' => $data['status_note'] ?? null,
+            'status_reviewed_by' => backpack_user()->getAuthIdentifier(),
+            'status_reviewed_at' => now(),
+        ])->save();
+
+        $user = $person->user;
+        if ($user && $user->email) {
+            try {
+                $user->notify(new AccountStatusUpdated($person->account_status, $person->status_note));
+            } catch (\Throwable $exception) {
+                report($exception);
+                Alert::warning('The status was updated, but the notification email could not be sent.')->flash();
+
+                return redirect(backpack_url('person'));
+            }
+        }
+
+        Alert::success('Account status updated to "' . Person::STATUSES[$person->account_status] . '".')->flash();
+
+        return redirect(backpack_url('person'));
+    }
+
     public function sendPasswordInvitation(Person $person)
     {
         abort_unless(backpack_user()?->hasAdministratorRole(), 403);
@@ -303,12 +362,23 @@ class PersonCrudController extends BaseCrudController
     {
         return \Illuminate\Support\Facades\DB::transaction(function () {
             $response = $this->backpackUpdate();
-            $this->crud->entry->bemRoles()->sync([request()->input('bem_role_id')]);
+            if (backpack_user()->hasAdministratorRole()) {
+                $this->crud->entry->bemRoles()->sync([request()->input('bem_role_id')]);
+            }
 
             // Keep the linked user's display name in sync with the person,
             // e.g. replacing the placeholder name set at self-registration.
             $person = $this->crud->entry;
             $person->user?->update(['name' => trim($person->first_name . ' ' . $person->last_name)]);
+
+            // When a passenger updates their own profile after an admin asked
+            // for more information, send the account back for review.
+            if (
+                $person->account_status === Person::STATUS_MORE_INFO
+                && (int) backpack_user()?->person_id === (int) $person->getKey()
+            ) {
+                $person->forceFill(['account_status' => Person::STATUS_PENDING])->save();
+            }
 
             return $response;
         });

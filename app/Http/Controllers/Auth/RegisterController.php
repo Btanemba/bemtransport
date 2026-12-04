@@ -45,6 +45,10 @@ class RegisterController extends BackpackRegisterController
                 'last_name' => '',
             ]);
 
+            // Self-registered accounts must be reviewed by an administrator
+            // before they can use the dashboard (see EnsureAccountApproved).
+            $person->forceFill(['account_status' => Person::STATUS_PENDING])->save();
+
             $psgRole = BemRole::firstOrCreate(
                 ['code' => 'PSG'],
                 ['name' => 'Passenger', 'description' => 'Default role for self-registered users'],

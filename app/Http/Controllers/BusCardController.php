@@ -37,6 +37,7 @@ class BusCardController extends Controller
     {
         $person = backpack_user()?->person;
         abort_unless($person, 403, 'Your account must be linked to a person profile to request a bus card.');
+        abort_if($person->isPassenger() && ! $person->isApproved(), 403, 'Your account must be approved before you can request a bus card.');
         $data = $request->validate(['note' => ['nullable', 'string', 'max:1000']]);
 
         DB::transaction(function () use ($person, $data) {
@@ -72,6 +73,7 @@ class BusCardController extends Controller
     {
         $person = backpack_user()?->person;
         abort_unless($person, 403, 'Your account must be linked to a person profile to report a bus card.');
+        abort_if($person->isPassenger() && ! $person->isApproved(), 403, 'Your account must be approved before you can report a bus card.');
         $data = $request->validate([
             'reason' => ['required', Rule::in(array_keys(CardReport::REASONS))],
             'report_note' => ['nullable', 'string', 'max:1000'],
