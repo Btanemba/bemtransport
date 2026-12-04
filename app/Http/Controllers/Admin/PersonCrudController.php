@@ -6,7 +6,6 @@ use App\Http\Requests\PersonRequest;
 use App\Models\BemRole;
 use App\Models\Person;
 use App\Notifications\SetPasswordInvitation;
-use Backpack\CRUD\app\Http\Controllers\CrudController;
 use Backpack\CRUD\app\Library\CrudPanel\CrudPanelFacade as CRUD;
 use Illuminate\Support\Facades\Password;
 use Prologue\Alerts\Facades\Alert;
@@ -16,7 +15,7 @@ use Prologue\Alerts\Facades\Alert;
  * @package App\Http\Controllers\Admin
  * @property-read \Backpack\CRUD\app\Library\CrudPanel\CrudPanel $crud
  */
-class PersonCrudController extends CrudController
+class PersonCrudController extends BaseCrudController
 {
     use \Backpack\CRUD\app\Http\Controllers\Operations\ListOperation;
     use \Backpack\CRUD\app\Http\Controllers\Operations\CreateOperation;

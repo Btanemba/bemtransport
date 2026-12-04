@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\BackpackLoginController;
+use App\Http\Controllers\Auth\VerifyEmailController;
 use App\Models\PassType;
 use Illuminate\Support\Facades\Route;
 
@@ -26,4 +27,8 @@ Route::group([
 
 	Route::get('register', [RegisterController::class, 'showRegistrationForm'])->name('backpack.auth.register');
 	Route::post('register', [RegisterController::class, 'register']);
+
+	// Override Backpack's email verification route so the signed link works
+	// from any browser/device, not just the one the user registered on.
+	Route::get('email/verify/{id}/{hash}', [VerifyEmailController::class, 'verifyEmail'])->name('verification.verify');
 });

@@ -4,14 +4,13 @@ namespace App\Http\Controllers\Admin;
 
 use App\Models\CardRequest;
 use App\Models\Person;
-use Backpack\CRUD\app\Http\Controllers\CrudController;
 use Backpack\CRUD\app\Library\CrudPanel\CrudPanelFacade as CRUD;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 use Prologue\Alerts\Facades\Alert;
 
-class CardRequestCrudController extends CrudController
+class CardRequestCrudController extends BaseCrudController
 {
     use \Backpack\CRUD\app\Http\Controllers\Operations\ListOperation;
 

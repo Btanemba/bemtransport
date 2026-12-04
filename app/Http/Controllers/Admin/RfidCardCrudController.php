@@ -6,13 +6,12 @@ use App\Http\Requests\RfidCardRequest;
 use App\Models\CardRequest;
 use App\Models\Person;
 use App\Models\RfidCard;
-use Backpack\CRUD\app\Http\Controllers\CrudController;
 use Backpack\CRUD\app\Library\CrudPanel\CrudPanelFacade as CRUD;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
-class RfidCardCrudController extends CrudController
+class RfidCardCrudController extends BaseCrudController
 {
     use \Backpack\CRUD\app\Http\Controllers\Operations\ListOperation;
     use \Backpack\CRUD\app\Http\Controllers\Operations\CreateOperation {

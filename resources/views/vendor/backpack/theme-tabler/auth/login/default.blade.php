@@ -63,6 +63,9 @@
             <div class="bem-form-wrap">
                 <div class="bem-brand bem-mobile-brand"><span class="bem-brand-mark">B</span><span>BEM Transport</span></div>
                 <div class="bem-form-kicker">BEM Transport</div>
+                @if (session('status'))
+                    <div class="alert alert-success" role="alert">{{ session('status') }}</div>
+                @endif
                 @include(backpack_view('auth.login.inc.form'))
                 @if (config('backpack.base.registration_open'))
                     <div class="bem-register">Need an account? <a href="{{ route('backpack.auth.register') }}">{{ trans('backpack::base.register') }}</a></div>
