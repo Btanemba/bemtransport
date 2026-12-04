@@ -4,10 +4,13 @@ namespace Tests\Feature;
 
 // use Illuminate\Foundation\Testing\RefreshDatabase;
 use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
+    use RefreshDatabase;
+
     /**
      * A basic test example.
      */
@@ -16,6 +19,24 @@ class ExampleTest extends TestCase
         $response = $this->get('/');
 
         $response->assertStatus(200);
+    }
+
+    public function test_public_navigation_shows_staff_portal_to_guests(): void
+    {
+        $response = $this->get(route('home'))->assertOk();
+
+        $this->assertSame(2, substr_count($response->getContent(), 'href="'.backpack_url('login').'"'));
+        $response->assertDontSee('href="'.route('backpack.dashboard').'"', false);
+    }
+
+    public function test_public_navigation_shows_dashboard_to_signed_in_users(): void
+    {
+        $response = $this->actingAs(User::factory()->make(), 'backpack')
+            ->get(route('home'))
+            ->assertOk();
+
+        $this->assertSame(2, substr_count($response->getContent(), 'href="'.route('backpack.dashboard').'"'));
+        $response->assertDontSee('Staff Portal');
     }
 
     public function test_backpack_login_uses_bem_transport_branding(): void
@@ -45,5 +66,13 @@ class ExampleTest extends TestCase
 
         $response->assertOk();
         $response->assertSeeInOrder(['Dashboard', 'class="nav-link text-danger bem-sidebar-logout"', 'href="'.backpack_url('logout').'"'], false);
+    }
+
+    public function test_backpack_logout_redirects_to_home(): void
+    {
+        $response = $this->actingAs(User::factory()->create(), 'backpack')->get(backpack_url('logout'));
+
+        $response->assertRedirect(route('home'));
+        $this->assertGuest('backpack');
     }
 }

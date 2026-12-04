@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Auth\BackpackLoginController;
 use App\Models\PassType;
 use Illuminate\Support\Facades\Route;
 
@@ -20,6 +21,9 @@ Route::group([
 	'prefix' => config('backpack.base.route_prefix', 'admin'),
 	'middleware' => config('backpack.base.web_middleware', 'web'),
 ], function () {
+	Route::get('logout', [BackpackLoginController::class, 'logout'])->name('backpack.auth.logout');
+	Route::post('logout', [BackpackLoginController::class, 'logout']);
+
 	Route::get('register', [RegisterController::class, 'showRegistrationForm'])->name('backpack.auth.register');
 	Route::post('register', [RegisterController::class, 'register']);
 });

@@ -27,8 +27,10 @@
             <a href="{{ route('services') }}#routes" class="rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-800">View Routes</a>
             @if (backpack_auth()->guest())
                 <a href="{{ route('backpack.auth.register') }}" class="rounded-full bg-accent-500 px-5 py-2.5 text-sm font-semibold text-slate-900 shadow-sm transition hover:bg-accent-400">Create Bus Account</a>
+                <a href="{{ backpack_url('login') }}" class="rounded-full border border-brand-700 px-5 py-2.5 text-sm font-semibold text-brand-700 transition hover:bg-brand-50">Member Portal</a>
+            @else
+                <a href="{{ route('backpack.dashboard') }}" class="rounded-full border border-brand-700 px-5 py-2.5 text-sm font-semibold text-brand-700 transition hover:bg-brand-50">Dashboard</a>
             @endif
-            <a href="{{ backpack_url('login') }}" class="rounded-full border border-brand-700 px-5 py-2.5 text-sm font-semibold text-brand-700 transition hover:bg-brand-50">Staff Portal</a>
         </div>
 
         {{-- Mobile menu button --}}
@@ -59,8 +61,10 @@
             <a href="{{ route('services') }}#routes" class="mt-2 block rounded-lg bg-brand-700 px-3 py-2 text-center text-base font-semibold text-white">View Routes</a>
             @if (backpack_auth()->guest())
                 <a href="{{ route('backpack.auth.register') }}" class="mt-2 block rounded-lg bg-accent-500 px-3 py-2 text-center text-base font-semibold text-slate-900">Create Bus Account</a>
+                <a href="{{ backpack_url('login') }}" class="mt-2 block rounded-lg border border-brand-700 px-3 py-2 text-center text-base font-semibold text-brand-700">Member Portal</a>
+            @else
+                <a href="{{ route('backpack.dashboard') }}" class="mt-2 block rounded-lg border border-brand-700 px-3 py-2 text-center text-base font-semibold text-brand-700">Dashboard</a>
             @endif
-            <a href="{{ backpack_url('login') }}" class="mt-2 block rounded-lg border border-brand-700 px-3 py-2 text-center text-base font-semibold text-brand-700">Staff Portal</a>
         </div>
     </div>
 </header>
