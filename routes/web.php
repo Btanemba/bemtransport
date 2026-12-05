@@ -4,11 +4,17 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\BackpackLoginController;
 use App\Http\Controllers\Auth\VerifyEmailController;
 use App\Models\PassType;
+use App\Models\TransportRoute;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'pages.home')->name('home');
 Route::view('/about', 'pages.about')->name('about');
-Route::view('/services', 'pages.services')->name('services');
+Route::get('/services', function () {
+	return view('pages.services', [
+		'transportRoutes' => TransportRoute::where('status', 'active')
+			->with(['routeStops.stop', 'departures'])->orderBy('name')->get(),
+	]);
+})->name('services');
 Route::get('/fees', function () {
 	return view('pages.fees', [
 		'passTypes' => PassType::where('is_active', true)->orderBy('duration_hours')->orderBy('name')->get(),

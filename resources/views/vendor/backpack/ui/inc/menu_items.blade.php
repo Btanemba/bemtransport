@@ -15,4 +15,7 @@
     @php $pendingCardRequests = \App\Models\CardRequest::pending()->count(); @endphp
     <x-backpack::menu-item :title="'Bus Card Requests' . ($pendingCardRequests ? ' (' . $pendingCardRequests . ')' : '')"
         icon="las la-inbox" :link="backpack_url('card-request')" />
+    <x-backpack::menu-item title="Vehicles" icon="las la-bus" :link="backpack_url('vehicle')" />
+    <x-backpack::menu-item title="Stops" icon="las la-map-marker-alt" :link="backpack_url('stop')" />
+    <x-backpack::menu-item title="Routes" icon="las la-route" :link="backpack_url('transport-route')" />
 @endif

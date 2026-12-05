@@ -9,6 +9,9 @@
     .pass-eyebrow { color: #d3dd9b; font-size: .75rem; font-weight: 700; text-transform: uppercase; }
     .pass-hero h1 { margin: .55rem 0 .4rem; color: #fff; font-size: 2rem; font-weight: 750; }
     .pass-hero p { margin: 0; color: #d7e5df; font-size: .92rem; }
+    .pass-hero-cta { white-space: nowrap; }
+    .pass-hero-cta .btn { border: 0; border-radius: .6rem; background: rgba(255,255,255,.92); color: #1e4636; font-weight: 700; }
+    .pass-hero-cta .btn:hover { background: #fff; color: #143227; }
     .pass-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; }
     .pass-stat { display: flex; align-items: flex-start; gap: 1rem; min-width: 0; padding: 1.15rem; border: 1px solid #e5ebe4; border-radius: .65rem; background: #fff; box-shadow: 0 7px 22px rgba(38, 61, 56, .055); }
     .pass-stat-icon { display: grid; place-items: center; flex: 0 0 2.65rem; width: 2.65rem; height: 2.65rem; border-radius: .6rem; background: #e4f2e8; color: #247449; font-size: 1.25rem; }
@@ -56,6 +59,13 @@
             <h1>Pass types</h1>
             <p>Manage fares, validity periods, and availability across the transport network.</p>
         </div>
+        @if ($crud->hasAccess('create'))
+            <div class="pass-hero-cta">
+                <a href="{{ url($crud->route.'/create') }}" class="btn">
+                    <i class="la la-plus" aria-hidden="true"></i> Add pass type
+                </a>
+            </div>
+        @endif
     </header>
 
     <div class="pass-stats" aria-label="Pass type summary">

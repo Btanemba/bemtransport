@@ -59,6 +59,7 @@ class PassTypeCrudController extends BaseCrudController
         CRUD::column('currency')->type('text');
         CRUD::column('duration_hours')->label('Duration (hours)')->type('number');
         CRUD::column('is_active')->label('Active')->type('boolean');
+        $this->crud->removeButton('create');
         $this->crud->removeButton('preview');
         $this->crud->removeButton('update');
         $this->crud->removeButton('revisions');

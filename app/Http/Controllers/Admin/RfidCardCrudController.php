@@ -52,6 +52,7 @@ class RfidCardCrudController extends BaseCrudController
         CRUD::column('issued_at')->label('Issued')->type('datetime');
         CRUD::column('status')->type('select_from_array')->options(RfidCard::STATUSES);
         CRUD::with('person');
+        $this->crud->removeButton('create');
         $this->crud->removeButton('preview');
         $this->crud->removeButton('update');
         $this->crud->removeButton('revisions');

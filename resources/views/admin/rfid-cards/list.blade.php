@@ -9,6 +9,9 @@
     .rfid-eyebrow { color: #a9e3d8; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
     .rfid-hero h1 { margin: .55rem 0 .4rem; color: #fff; font-size: 2rem; font-weight: 750; }
     .rfid-hero p { margin: 0; color: #d0e6e5; font-size: .92rem; }
+    .rfid-hero-cta { white-space: nowrap; }
+    .rfid-hero-cta .btn { border: 0; border-radius: .6rem; background: rgba(255,255,255,.92); color: #123f48; font-weight: 700; }
+    .rfid-hero-cta .btn:hover { background: #fff; color: #0c2d34; }
     .rfid-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; }
     .rfid-stat { display: flex; align-items: flex-start; gap: 1rem; min-width: 0; padding: 1.2rem; border: 1px solid #e3eceb; border-radius: .75rem; background: #fff; box-shadow: 0 7px 22px rgba(23, 58, 66, .055); }
     .rfid-stat-icon { display: grid; place-items: center; flex: 0 0 2.7rem; width: 2.7rem; height: 2.7rem; border-radius: .7rem; background: #e4f4f1; color: #17776e; font-size: 1.3rem; }
@@ -56,6 +59,13 @@
             <h1>Bus Cards</h1>
             <p>Track card assignments and quickly review cards that need attention.</p>
         </div>
+        @if ($crud->hasAccess('create'))
+            <div class="rfid-hero-cta">
+                <a href="{{ url($crud->route.'/create') }}" class="btn">
+                    <i class="la la-plus" aria-hidden="true"></i> Add Bus Transport Card
+                </a>
+            </div>
+        @endif
     </header>
 
     <div class="rfid-stats" aria-label="Card status summary">

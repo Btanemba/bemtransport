@@ -16,72 +16,104 @@
         </div>
     </section>
 
-    {{-- Services grid --}}
-    <section class="bg-white py-20">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="grid gap-8 md:grid-cols-2">
-                <div class="flex gap-6 rounded-2xl p-8 ring-1 ring-slate-200 transition hover:shadow-lg" data-reveal>
-                    <span class="flex size-14 shrink-0 items-center justify-center rounded-xl bg-brand-700 text-white">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-7"><path d="M12 2c-4.42 0-8 .5-8 4v10c0 .88.39 1.67 1 2.22V20a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h8v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4Zm-5.5 14a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3ZM18 10H6V6h12v4Z"/></svg>
-                    </span>
-                    <div>
-                        <h2 class="text-xl font-semibold text-slate-900">City Routes</h2>
-                        <p class="mt-2 leading-7 text-slate-600">High-frequency buses covering all major neighbourhoods, business districts and markets. First bus at 05:30, last bus at 22:30, seven days a week.</p>
-                    </div>
-                </div>
-
-                <div class="flex gap-6 rounded-2xl p-8 ring-1 ring-slate-200 transition hover:shadow-lg" data-reveal>
-                    <span class="flex size-14 shrink-0 items-center justify-center rounded-xl bg-brand-700 text-white">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-7"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498 4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 0 0-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0Z"/></svg>
-                    </span>
-                    <div>
-                        <h2 class="text-xl font-semibold text-slate-900">Inter-County Travel</h2>
-                        <p class="mt-2 leading-7 text-slate-600">Comfortable coaches with reclining seats connecting major towns and cities. Multiple departures daily with luggage space included in your fare.</p>
-                    </div>
-                </div>
-
-                <div class="flex gap-6 rounded-2xl p-8 ring-1 ring-slate-200 transition hover:shadow-lg" data-reveal>
-                    <span class="flex size-14 shrink-0 items-center justify-center rounded-xl bg-brand-700 text-white">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-7"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg>
-                    </span>
-                    <div>
-                        <h2 class="text-xl font-semibold text-slate-900">Charter &amp; Group Hire</h2>
-                        <p class="mt-2 leading-7 text-slate-600">Private bus hire for schools, weddings, company outings and events. Professional driver included, flexible pickup and drop-off points.</p>
-                    </div>
-                </div>
-
-                <div class="flex gap-6 rounded-2xl p-8 ring-1 ring-slate-200 transition hover:shadow-lg" data-reveal>
-                    <span class="flex size-14 shrink-0 items-center justify-center rounded-xl bg-brand-700 text-white">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-7"><path stroke-linecap="round" stroke-linejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Zm6-10.125a1.875 1.875 0 1 1-3.75 0 1.875 1.875 0 0 1 3.75 0Zm1.294 6.336a6.721 6.721 0 0 1-3.17.789 6.721 6.721 0 0 1-3.168-.789 3.376 3.376 0 0 1 6.338 0Z"/></svg>
-                    </span>
-                    <div>
-                        <h2 class="text-xl font-semibold text-slate-900">Rider Passes</h2>
-                        <p class="mt-2 leading-7 text-slate-600">Weekly and monthly passes with unlimited rides, plus discounted fares for students, seniors and children under 12.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    {{-- Routes & schedules --}}
+    {{-- Routes --}}
+    <style>
+        .public-routes-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+        .public-route-card { min-width: 0; }
+        .public-route-stops { margin-top: 1.25rem; }
+        .public-route-stop { position: relative; padding: 0 0 1.25rem 1.5rem; overflow-wrap: anywhere; }
+        .public-route-stop:last-child { padding-bottom: 0; }
+        .public-route-stop__marker { position: absolute; top: .5rem; left: 0; width: .5rem; height: .5rem; border-radius: 50%; }
+        .public-route-stop:not(:last-child)::after { position: absolute; top: 1.05rem; bottom: .28rem; left: .22rem; border-left: 1px solid #184b89; content: ''; }
+        .public-route-stop:not(:last-child)::before { position: absolute; bottom: .28rem; left: .08rem; width: .35rem; height: .35rem; border-right: 1px solid #184b89; border-bottom: 1px solid #184b89; transform: rotate(45deg); content: ''; }
+        @media (min-width: 768px) {
+            .public-routes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+    </style>
     <section id="routes" class="scroll-mt-20 bg-slate-50 py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="mx-auto max-w-2xl text-center" data-reveal>
-                <h2 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Routes &amp; schedules</h2>
-                <p class="mt-4 text-lg text-slate-600">We're putting the finishing touches on our first routes and timetables.</p>
+                <h2 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Our routes</h2>
+                <p class="mt-4 text-lg text-slate-600">Explore the stops along each journey.</p>
             </div>
 
-            <div class="mx-auto mt-12 max-w-3xl rounded-2xl bg-white p-12 text-center shadow-sm ring-1 ring-slate-200" data-reveal>
-                <span class="mx-auto flex size-16 items-center justify-center rounded-full bg-brand-50 text-brand-700">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
-                </span>
-                <h3 class="mt-6 text-2xl font-bold text-slate-900">Coming Soon</h3>
-                <p class="mx-auto mt-3 max-w-md text-slate-600">
-                    Our routes and schedules will be published here as soon as we launch. Check back soon, or reach out and we'll let you know the moment they're live.
-                </p>
-                <a href="mailto:info@bemtransport.com" class="mt-8 inline-block rounded-full bg-brand-700 px-7 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-800">
-                    Get Notified
-                </a>
+            <div class="public-routes-grid mx-auto mt-12 max-w-7xl">
+                @forelse ($transportRoutes as $transportRoute)
+                    <article class="public-route-card rounded-lg bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
+                        <div class="flex flex-wrap items-center gap-3">
+                            @if ($transportRoute->code)
+                                <span class="rounded bg-brand-50 px-3 py-1 text-sm font-semibold text-brand-700">{{ $transportRoute->code }}</span>
+                            @endif
+                            <h3 class="break-words text-xl font-bold text-slate-900">{{ $transportRoute->name }}</h3>
+                        </div>
+                        <ol class="public-route-stops" aria-label="Stops for {{ $transportRoute->name }}">
+                            @foreach ($transportRoute->routeStops as $routeStop)
+                                <li class="public-route-stop text-slate-700">
+                                    <span class="public-route-stop__marker {{ $loop->first || $loop->last ? 'bg-brand-700' : 'bg-slate-400' }}" aria-hidden="true"></span>
+                                    <span class="min-w-0 break-words">{{ $routeStop->stop->name }}@if ($loop->first) <span class="text-sm text-slate-500">(Start)</span>@elseif ($loop->last) <span class="text-sm text-slate-500">(Destination)</span>@endif</span>
+                                </li>
+                            @endforeach
+                        </ol>
+                        <div class="mt-6 border-t border-slate-200 pt-4">
+                            @php
+                                $stopOffsets = $transportRoute->stop_offsets;
+                                $hasOffsets = collect($stopOffsets)->slice(1)->contains(fn ($offset) => $offset !== null);
+                            @endphp
+                            <h4 class="text-sm font-semibold text-slate-900">{{ $hasOffsets ? 'Departure times at each stop' : 'Departures from start' }}</h4>
+                            @foreach (['mon_sat' => 'Monday–Saturday', 'sunday' => 'Sunday'] as $dayGroup => $periodLabel)
+                                @php $departures = $transportRoute->departures->where('day_group', $dayGroup); @endphp
+                                @if (! $hasOffsets)
+                                    <p class="mt-2 text-sm text-slate-600">
+                                        <span class="font-semibold text-slate-900">{{ $periodLabel }}:</span>
+                                        @if ($departures->isEmpty())
+                                            Schedule not available
+                                        @elseif ($departures->first()->departure_time === null)
+                                            No service
+                                        @else
+                                            {{ $departures->map(fn ($departure) => substr($departure->departure_time, 0, 5))->implode(', ') }}
+                                        @endif
+                                    </p>
+                                @else
+                                    <p class="mt-3 text-sm font-semibold text-slate-900">{{ $periodLabel }}</p>
+                                    @if ($departures->isEmpty())
+                                        <p class="mt-1 text-sm text-slate-600">Schedule not available</p>
+                                    @elseif ($departures->first()->departure_time === null)
+                                        <p class="mt-1 text-sm text-slate-600">No service</p>
+                                    @else
+                                        @php $departureTimes = $departures->pluck('departure_time')->map(fn ($time) => substr($time, 0, 5))->values(); @endphp
+                                        <div class="mt-2 overflow-x-auto">
+                                            <table class="w-full min-w-max text-left text-sm">
+                                                <caption class="sr-only">{{ $periodLabel }} departure times at each stop of {{ $transportRoute->name }}</caption>
+                                                <thead class="sr-only">
+                                                    <tr>
+                                                        <th scope="col">Stop</th>
+                                                        @foreach ($departureTimes as $departureTime)
+                                                            <th scope="col">Departure {{ $loop->iteration }}</th>
+                                                        @endforeach
+                                                    </tr>
+                                                </thead>
+                                                <tbody class="divide-y divide-slate-100">
+                                                    @foreach ($transportRoute->routeStops->values() as $stopIndex => $routeStop)
+                                                        <tr>
+                                                            <th scope="row" class="max-w-48 break-words py-1.5 pr-4 font-medium text-slate-700">{{ $routeStop->stop->name }}</th>
+                                                            @foreach ($departureTimes as $departureTime)
+                                                                <td class="px-3 py-1.5 text-right tabular-nums text-slate-600">
+                                                                    {{ $stopOffsets[$stopIndex] === null ? '—' : \Carbon\Carbon::createFromFormat('H:i', $departureTime)->addMinutes($stopOffsets[$stopIndex])->format('H:i') }}
+                                                                </td>
+                                                            @endforeach
+                                                        </tr>
+                                                    @endforeach
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    @endif
+                                @endif
+                            @endforeach
+                        </div>
+                    </article>
+                @empty
+                    <p class="py-8 text-center text-slate-600" style="grid-column: 1 / -1">There are no routes available at the moment.</p>
+                @endforelse
             </div>
         </div>
     </section>
