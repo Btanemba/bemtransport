@@ -43,6 +43,7 @@ Route::group([
     Route::crud('rfid-card', 'RfidCardCrudController');
     Route::crud('card-request', 'CardRequestCrudController');
     Route::crud('vehicle', 'VehicleCrudController');
+    Route::crud('driver-assignment', 'DriverAssignmentCrudController');
     Route::crud('stop', 'StopCrudController');
     Route::crud('transport-route', 'TransportRouteCrudController');
 }); // this should be the absolute last line of this file
