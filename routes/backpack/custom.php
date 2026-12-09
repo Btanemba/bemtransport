@@ -43,6 +43,8 @@ Route::group([
     Route::crud('rfid-card', 'RfidCardCrudController');
     Route::crud('card-request', 'CardRequestCrudController');
     Route::crud('vehicle', 'VehicleCrudController');
+    Route::post('driver-assignment/random-assign', [\App\Http\Controllers\Admin\DriverAssignmentCrudController::class, 'randomAssign'])
+        ->name('driver-assignment.random-assign');
     Route::crud('driver-assignment', 'DriverAssignmentCrudController');
     Route::crud('stop', 'StopCrudController');
     Route::crud('transport-route', 'TransportRouteCrudController');

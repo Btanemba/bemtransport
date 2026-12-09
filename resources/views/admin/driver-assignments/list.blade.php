@@ -5,6 +5,7 @@
     .assignments-workspace { max-width: 1600px; margin: 0 auto; color: #233447; }
     .assignments-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.5rem; border-radius: .5rem; background: #193b50; color: #fff; }
     .assignments-heading h1 { margin: 0; color: #fff; font-size: 1.6rem; font-weight: 700; }
+    .assignments-heading #random-assign-form { margin-left: auto; }
     .assignments-heading .btn { flex-shrink: 0; background: #fff; border-color: #fff; color: #193b50; font-weight: 700; }
     .assignments-table-panel { min-width: 0; margin-top: 1rem; padding: 1.35rem; border: 1px solid #e1e9ed; border-radius: .5rem; background: #fff; }
     .assignments-table-title { margin: 0 0 1rem; color: #233447; font-size: 1.1rem; font-weight: 700; }
@@ -36,6 +37,14 @@
     <header class="assignments-heading">
         <h1>Driver Assignments</h1>
         @if ($crud->hasAccess('create'))
+            <form id="random-assign-form" method="POST" action="{{ url($crud->route.'/random-assign') }}" class="ml-auto mr-2">
+                @csrf
+                <button type="submit" class="btn" disabled><i class="la la-random" aria-hidden="true"></i> Random assign</button>
+                <div id="random-assign-error" class="alert alert-danger mt-2 mb-0" role="alert" hidden>
+                    The confirmation dialog could not be loaded. Please reload the page and try again.
+                </div>
+                <noscript><div class="alert alert-danger mt-2 mb-0" role="alert">JavaScript is required to randomly assign drivers.</div></noscript>
+            </form>
             <a href="{{ url($crud->route.'/create') }}" class="btn">
                 <i class="la la-plus" aria-hidden="true"></i> Add driver assignment
             </a>
@@ -48,3 +57,49 @@
     </section>
 </div>
 @endsection
+
+@push('after_scripts')
+    <script>
+        const randomAssignForm = document.getElementById('random-assign-form');
+
+        if (randomAssignForm) {
+            const randomAssignButton = randomAssignForm.querySelector('button[type="submit"]');
+            const randomAssignError = document.getElementById('random-assign-error');
+
+            if (typeof swal !== 'function') {
+                randomAssignError.hidden = false;
+                console.error('The random assignment confirmation dialog could not be loaded.');
+            } else {
+                randomAssignButton.disabled = false;
+                let confirmationOpen = false;
+
+                randomAssignForm.addEventListener('submit', function (event) {
+                    event.preventDefault();
+                    if (confirmationOpen) return;
+
+                    confirmationOpen = true;
+                    swal({
+                        title: 'Randomly assign drivers?',
+                        text: 'Randomly assign available drivers and vehicles to all unassigned active routes for the next 7 days?',
+                        icon: 'warning',
+                        buttons: {
+                            cancel: 'Cancel',
+                            confirm: 'Random assign'
+                        }
+                    }).then(function (confirmed) {
+                        if (confirmed) {
+                            randomAssignButton.disabled = true;
+                            HTMLFormElement.prototype.submit.call(randomAssignForm);
+                        } else {
+                            confirmationOpen = false;
+                        }
+                    }).catch(function (error) {
+                        confirmationOpen = false;
+                        randomAssignError.hidden = false;
+                        console.error('The random assignment confirmation dialog failed.', error);
+                    });
+                });
+            }
+        }
+    </script>
+@endpush

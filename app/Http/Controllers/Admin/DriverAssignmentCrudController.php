@@ -104,6 +104,54 @@ class DriverAssignmentCrudController extends BaseCrudController
         return $this->saveAssignment(true);
     }
 
+    public function randomAssign()
+    {
+        $this->crud->hasAccessOrFail('create');
+
+        $start = Carbon::now();
+        $end = $start->copy()->addWeek();
+
+        $assigned = DB::transaction(function () use ($start, $end) {
+            $busy = DriverAssignment::query()
+                ->where('starts_at', '<', $end)->where('ends_at', '>', $start)
+                ->lockForUpdate()->get();
+
+            $busyRoutes = $busy->pluck('transport_route_id')->all();
+            $busyDrivers = $busy->pluck('person_id')->all();
+            $busyVehicles = $busy->pluck('vehicle_id')->all();
+
+            $routes = TransportRoute::where('status', 'active')->whereNotIn('id', $busyRoutes)->get()->shuffle();
+            $drivers = Person::whereHas('bemRoles', fn ($query) => $query->where('code', 'DRV'))
+                ->whereNotIn('id', $busyDrivers)->pluck('id')->shuffle();
+            $vehicles = Vehicle::whereNotIn('id', $busyVehicles)->pluck('id')->shuffle();
+
+            $count = 0;
+            foreach ($routes as $route) {
+                if ($drivers->isEmpty() || $vehicles->isEmpty()) {
+                    break;
+                }
+                DriverAssignment::create([
+                    'person_id' => $drivers->pop(),
+                    'vehicle_id' => $vehicles->pop(),
+                    'transport_route_id' => $route->id,
+                    'starts_at' => $start,
+                    'ends_at' => $end,
+                ]);
+                $count++;
+            }
+
+            return $count;
+        });
+
+        if ($assigned === 0) {
+            \Alert::warning('No assignments created: no unassigned active route with an available driver and vehicle.')->flash();
+        } else {
+            \Alert::success("Randomly assigned drivers to {$assigned} route(s) for the next 7 days.")->flash();
+        }
+
+        return redirect(url($this->crud->route));
+    }
+
     private function saveAssignment(bool $updating)
     {
         $this->crud->hasAccessOrFail($updating ? 'update' : 'create');
