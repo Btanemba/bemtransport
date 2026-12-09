@@ -19,6 +19,10 @@ class ExampleTest extends TestCase
         $response = $this->get('/');
 
         $response->assertStatus(200);
+        $response->assertSee('<link rel="manifest" href="'.asset('images/site.webmanifest').'?v='.filemtime(public_path('images/site.webmanifest')).'">', false);
+        $response->assertSee('<meta name="theme-color" content="#ADD8E6">', false);
+        $response->assertSee('<script src="'.asset('js/app-install.js').'?v='.filemtime(public_path('js/app-install.js')).'" defer></script>', false);
+        $response->assertSee('<link rel="apple-touch-icon" href="'.asset('images/apple-touch-icon.png').'?v='.filemtime(public_path('images/apple-touch-icon.png')).'">', false);
     }
 
     public function test_public_navigation_shows_staff_portal_to_guests(): void
@@ -46,6 +50,9 @@ class ExampleTest extends TestCase
         $response->assertOk();
         $response->assertSee('BEM Transport');
         $response->assertSee('Better journeys start here.');
+        $response->assertSee('<script src="'.asset('js/app-install.js').'?v='.filemtime(public_path('js/app-install.js')).'" defer></script>', false);
+        $response->assertSee('<link rel="manifest" href="'.asset('images/site.webmanifest').'?v='.filemtime(public_path('images/site.webmanifest')).'">', false);
+        $response->assertSee('<meta name="theme-color" content="#ADD8E6">', false);
         $response->assertSee('action="'.route('backpack.auth.login').'"', false);
     }
 

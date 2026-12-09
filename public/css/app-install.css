@@ -1,0 +1,73 @@
+.bem-install-button {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 1040;
+    min-height: 44px;
+    padding: .7rem 1.1rem;
+    border: 0;
+    border-radius: 999px;
+    background: #1f5da8;
+    color: #fff;
+    box-shadow: 0 3px 12px #0003;
+    font: 600 14px/1.5 system-ui, sans-serif;
+    cursor: pointer;
+}
+
+.bem-install-button[hidden] {
+    display: none !important;
+}
+
+.bem-install-button:disabled {
+    opacity: .7;
+    cursor: wait;
+}
+
+.bem-install-dialog {
+    box-sizing: border-box;
+    width: min(26rem, calc(100% - 2rem));
+    max-height: calc(100% - 2rem);
+    margin: auto;
+    padding: 1.5rem;
+    border: 0;
+    border-radius: 12px;
+    background: #fff;
+    color: #1e293b;
+    font: 16px/1.6 system-ui, sans-serif;
+}
+
+.bem-install-dialog::backdrop {
+    background: #0008;
+}
+
+.bem-install-dialog h2 {
+    margin: 0 0 .75rem;
+    font: 700 20px/1.4 system-ui, sans-serif;
+}
+
+.bem-install-dialog p {
+    margin: 0 0 1rem;
+}
+
+.bem-install-dialog button {
+    min-height: 44px;
+    padding: .5rem 1rem;
+    border: 0;
+    border-radius: 6px;
+    background: #1f5da8;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.bem-install-button:focus-visible,
+.bem-install-dialog button:focus-visible {
+    outline: 3px solid #fbbf24;
+    outline-offset: 3px;
+}
+
+@media (display-mode: standalone) {
+    .bem-install-button {
+        display: none;
+    }
+}

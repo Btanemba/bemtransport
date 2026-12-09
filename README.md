@@ -7,6 +7,16 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Mobile app installation
+
+On HTTPS, public and portal pages show an **Install App** button for iPhone/iPad and Android browsers. Android uses the browser's native install prompt when available, otherwise shows browser-menu instructions. iPhone/iPad users receive Safari **Share > Add to Home Screen** instructions. The button is hidden when running as an installed app, or after installation is accepted in the current page.
+
+The installed app opens `/admin`. Installation availability is controlled by the browser; this feature does not add offline support or cache authenticated pages. Test installation on real devices over HTTPS (localhost is suitable for local UI testing).
+
+Android, Apple home-screen icons and browser favicons use the bus artwork in `public/images`. Icon URLs are versioned to avoid reusing the previous artwork; existing iPhone shortcuts may need to be removed and added again to refresh their icon.
+
+Users receive page updates on their next visit or reload without reinstalling. The install button's script and stylesheet use file modification timestamps to invalidate browser caches on deployment. There is no in-app update notification; installed app name/icon refreshes depend on the browser and operating system.
+
 ## Passenger account approval
 
 Run `php artisan migrate` before using this feature. Existing and administrator-created accounts remain approved; new self-registered passengers must complete their profile and await review.
