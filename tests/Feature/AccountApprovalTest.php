@@ -108,6 +108,45 @@ class AccountApprovalTest extends TestCase
         $this->assertSame(Person::STATUS_APPROVED, $person->account_status);
     }
 
+    public function test_people_directory_filters_role_and_account_status_together(): void
+    {
+        $admin = $this->userWithRole('ADM', Person::STATUS_APPROVED);
+        $pendingPassenger = $this->userWithRole('PSG', Person::STATUS_PENDING);
+        $approvedPassenger = $this->userWithRole('PSG', Person::STATUS_APPROVED);
+        $pendingDriver = $this->userWithRole('DRV', Person::STATUS_PENDING);
+        $roleId = $pendingPassenger->person->bemRoles()->firstOrFail()->id;
+        $filters = ['role_id' => $roleId, 'account_status' => Person::STATUS_PENDING];
+
+        $this->actingAs($admin, 'backpack')
+            ->get(route('person.index', $filters))
+            ->assertOk()->assertSee('All roles')->assertSee('All account statuses');
+
+        $data = $this->post(route('person.search', $filters), ['start' => 0, 'length' => 10])
+            ->assertOk()->json();
+        $this->assertSame(1, $data['recordsFiltered']);
+        $this->assertStringContainsString((string) $pendingPassenger->person->phone, json_encode($data['data']));
+        $this->assertStringNotContainsString((string) $approvedPassenger->person->phone, json_encode($data['data']));
+        $this->assertStringNotContainsString((string) $pendingDriver->person->phone, json_encode($data['data']));
+
+        $this->post(route('person.search', ['role_id' => $roleId]), ['start' => 0, 'length' => 10])
+            ->assertOk()->assertJsonPath('recordsFiltered', 2);
+        $this->post(route('person.search', ['account_status' => Person::STATUS_PENDING]), ['start' => 0, 'length' => 10])
+            ->assertOk()->assertJsonPath('recordsFiltered', 2);
+        $this->post(route('person.search'), ['start' => 0, 'length' => 10])
+            ->assertOk()->assertJsonPath('recordsFiltered', 3);
+    }
+
+    public function test_people_directory_rejects_invalid_filters(): void
+    {
+        $admin = $this->userWithRole('ADM', Person::STATUS_APPROVED);
+
+        $this->actingAs($admin, 'backpack')
+            ->postJson(route('person.search', ['role_id' => ['invalid']]))
+            ->assertUnprocessable();
+        $this->postJson(route('person.search', ['account_status' => 'invalid']))
+            ->assertUnprocessable();
+    }
+
     public function test_pending_passenger_is_kept_on_the_status_page(): void
     {
         $user = $this->userWithRole();

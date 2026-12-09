@@ -20,6 +20,9 @@
     .people-table-panel { padding: clamp(1rem, 2vw, 1.6rem); border: 1px solid #e6edf4; border-radius: 1rem; background: #fff; box-shadow: 0 10px 30px rgba(20, 42, 68, .07); }
     .people-table-title { margin: 0; font-size: 1.1rem; font-weight: 750; color: #1b304d; }
     .people-table-subtitle { margin: .3rem 0 1rem; color: #728198; font-size: .85rem; }
+    .people-filters { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin-bottom: 1rem; }
+    .people-filters label { display: block; margin-bottom: .25rem; color: #53647b; font-size: .8rem; font-weight: 600; }
+    .people-filters select { min-width: 10rem; }
     .people-workspace .datatable-header h1 { display: none; }
     .people-workspace .datatable-header { min-height: 1.5rem; color: #718198; font-size: .8rem; }
     .people-workspace .datatable-header p { margin-left: 0 !important; }
@@ -79,6 +82,27 @@
     <section class="people-table-panel" aria-labelledby="people-table-heading">
         <h2 class="people-table-title" id="people-table-heading">Directory</h2>
         <p class="people-table-subtitle">Search, sort and manage everyone registered in the system.</p>
+        <form class="people-filters" method="GET" action="{{ url($crud->route) }}">
+            <div>
+                <label for="people-role-filter">Role</label>
+                <select id="people-role-filter" name="role_id" class="form-select">
+                    <option value="">All roles</option>
+                    @foreach ($roles as $role)
+                        <option value="{{ $role->id }}" @selected((string) request()->query('role_id') === (string) $role->id)>{{ $role->name }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div>
+                <label for="people-account-filter">Account</label>
+                <select id="people-account-filter" name="account_status" class="form-select">
+                    <option value="">All account statuses</option>
+                    @foreach (\App\Models\Person::STATUSES as $status => $label)
+                        <option value="{{ $status }}" @selected(request()->query('account_status') === $status)>{{ $label }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Filter</button>
+        </form>
         <x-backpack::datatable :controller="$controller" :crud="$crud" :modifiesUrl="true" />
     </section>
 </div>

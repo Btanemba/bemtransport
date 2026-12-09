@@ -10,6 +10,8 @@ use App\Notifications\SetPasswordInvitation;
 use Backpack\CRUD\app\Library\CrudPanel\CrudPanelFacade as CRUD;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 use Prologue\Alerts\Facades\Alert;
 
 /**
@@ -72,6 +74,18 @@ class PersonCrudController extends BaseCrudController
             CRUD::addBaseClause('where', 'persons.id', '!=', $personId);
         }
 
+        $filters = Validator::make(request()->query(), [
+            'role_id' => ['nullable', 'integer', 'min:1'],
+            'account_status' => ['nullable', Rule::in(array_keys(Person::STATUSES))],
+        ])->validate();
+
+        if (! empty($filters['role_id'])) {
+            CRUD::addClause('whereHas', 'bemRoles', fn ($query) => $query->where('bem_roles.id', $filters['role_id']));
+        }
+        if (! empty($filters['account_status'])) {
+            CRUD::addClause('where', 'persons.account_status', $filters['account_status']);
+        }
+
         CRUD::column('person')->label('Person')->type('view')->view('admin.persons.column')
             ->orderable(true)
             ->orderLogic(fn ($query, $column, $columnDirection) => $query
@@ -109,7 +123,9 @@ class PersonCrudController extends BaseCrudController
             ->groupBy('account_status')
             ->pluck('total', 'account_status');
 
-        return $this->backpackIndex()->with(compact('statusCounts'));
+        $roles = BemRole::orderBy('name')->get(['id', 'name']);
+
+        return $this->backpackIndex()->with(compact('statusCounts', 'roles'));
     }
 
     /**
