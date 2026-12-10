@@ -13,6 +13,7 @@
         <div class="hidden items-center gap-8 md:flex">
             <a href="{{ route('home') }}" class="text-sm font-medium transition-colors hover:text-brand-700 {{ request()->routeIs('home') ? 'text-brand-700' : 'text-slate-600' }}">Home</a>
             <a href="{{ route('about') }}" class="text-sm font-medium transition-colors hover:text-brand-700 {{ request()->routeIs('about') ? 'text-brand-700' : 'text-slate-600' }}">About</a>
+            <a href="{{ route('jobs') }}" class="text-sm font-medium transition-colors hover:text-brand-700 {{ request()->routeIs('jobs') ? 'text-brand-700' : 'text-slate-600' }}">Jobs</a>
             <details class="group relative">
                 <summary class="flex cursor-pointer list-none items-center gap-1 text-sm font-medium transition-colors hover:text-brand-700 {{ request()->routeIs('services', 'fees') ? 'text-brand-700' : 'text-slate-600' }}">
                     Travel <span aria-hidden="true" class="text-xs transition-transform group-open:rotate-180">&#9662;</span>
@@ -49,6 +50,7 @@
         <div class="space-y-1 px-4 py-4">
             <a href="{{ route('home') }}" class="block rounded-lg px-3 py-2 text-base font-medium {{ request()->routeIs('home') ? 'bg-brand-50 text-brand-700' : 'text-slate-700 hover:bg-slate-50' }}">Home</a>
             <a href="{{ route('about') }}" class="block rounded-lg px-3 py-2 text-base font-medium {{ request()->routeIs('about') ? 'bg-brand-50 text-brand-700' : 'text-slate-700 hover:bg-slate-50' }}">About</a>
+            <a href="{{ route('jobs') }}" class="block rounded-lg px-3 py-2 text-base font-medium {{ request()->routeIs('jobs') ? 'bg-brand-50 text-brand-700' : 'text-slate-700 hover:bg-slate-50' }}">Jobs</a>
             <details class="group" @if(request()->routeIs('services', 'fees')) open @endif>
                 <summary class="flex cursor-pointer list-none items-center justify-between rounded-lg px-3 py-2 text-base font-medium {{ request()->routeIs('services', 'fees') ? 'bg-brand-50 text-brand-700' : 'text-slate-700 hover:bg-slate-50' }}">
                     Travel <span aria-hidden="true" class="text-xs transition-transform group-open:rotate-180">&#9662;</span>

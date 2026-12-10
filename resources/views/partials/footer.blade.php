@@ -22,6 +22,7 @@
                     <li><a href="{{ route('about') }}" class="transition hover:text-white">About Us</a></li>
                     <li><a href="{{ route('services') }}" class="transition hover:text-white">Our Services</a></li>
                     <li><a href="{{ route('services') }}#routes" class="transition hover:text-white">Routes &amp; Schedules</a></li>
+                    <li><a href="{{ route('jobs') }}" class="transition hover:text-white">Jobs</a></li>
                 </ul>
             </div>
 

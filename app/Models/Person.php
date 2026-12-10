@@ -101,6 +101,11 @@ class Person extends Model
         return $this->hasMany(CardReport::class);
     }
 
+    public function passengerPasses()
+    {
+        return $this->hasMany(PassengerPass::class);
+    }
+
     public function getFullNameAttribute(): string
     {
         return trim($this->first_name . ' ' . $this->last_name);

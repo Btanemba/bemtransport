@@ -35,4 +35,16 @@ return [
         ],
     ],
 
+    // 'momo' => [
+    //     'base_url' => env('MOMO_BASE_URL'),
+    //     'environment' => env('MOMO_ENVIRONMENT'),
+
+    //     'collection' => [
+    //         'primary_key' => env('MOMO_COLLECTION_PRIMARY_KEY'),
+    //         'secondary_key' => env('MOMO_COLLECTION_SECONDARY_KEY'),
+    //         'api_user' => env('MOMO_API_USER'),
+    //         'api_key' => env('MOMO_API_KEY'),
+    //     ],
+    // ],
+
 ];

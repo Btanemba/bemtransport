@@ -40,6 +40,7 @@ Route::group([
     Route::crud('person', 'PersonCrudController');
     Route::crud('bem-role', 'BemRoleCrudController');
     Route::crud('pass-type', 'PassTypeCrudController');
+    Route::crud('passenger-pass', 'PassengerPassCrudController');
     Route::crud('rfid-card', 'RfidCardCrudController');
     Route::crud('card-request', 'CardRequestCrudController');
     Route::crud('vehicle', 'VehicleCrudController');
@@ -48,6 +49,10 @@ Route::group([
     Route::crud('driver-assignment', 'DriverAssignmentCrudController');
     Route::crud('stop', 'StopCrudController');
     Route::crud('transport-route', 'TransportRouteCrudController');
+    Route::crud('job-posting', 'JobPostingCrudController');
+    Route::get('job-application/{id}/cv', [\App\Http\Controllers\Admin\JobApplicationCrudController::class, 'downloadCv'])
+        ->name('job-application.cv');
+    Route::crud('job-application', 'JobApplicationCrudController');
 }); // this should be the absolute last line of this file
 
 /**

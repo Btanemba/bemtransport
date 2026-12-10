@@ -3,6 +3,8 @@
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\BackpackLoginController;
 use App\Http\Controllers\Auth\VerifyEmailController;
+use App\Http\Controllers\JobApplicationController;
+use App\Models\JobPosting;
 use App\Models\PassType;
 use App\Models\TransportRoute;
 use Illuminate\Support\Facades\Route;
@@ -20,6 +22,14 @@ Route::get('/fees', function () {
 		'passTypes' => PassType::where('is_active', true)->orderBy('duration_hours')->orderBy('name')->get(),
 	]);
 })->name('fees');
+Route::get('/jobs', function () {
+	return view('pages.jobs', [
+		'jobPostings' => JobPosting::open()
+			->orderByRaw('closes_at is null, closes_at')->orderBy('title')->get(),
+	]);
+})->name('jobs');
+Route::post('/jobs/{jobPosting}/apply', [JobApplicationController::class, 'store'])
+	->middleware('throttle:10,1')->name('jobs.apply');
 
 // Override Backpack's registration routes with our own controller, which
 // also creates a Person with the default PSG role and links it to the User.

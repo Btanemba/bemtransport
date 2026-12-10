@@ -27,4 +27,9 @@ class PassType extends Model
             'is_active' => 'boolean',
         ];
     }
+
+    public function passengerPasses()
+    {
+        return $this->hasMany(PassengerPass::class);
+    }
 }
