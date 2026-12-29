@@ -45,6 +45,7 @@
                                 <span class="rounded bg-brand-50 px-3 py-1 text-sm font-semibold text-brand-700">{{ $transportRoute->code }}</span>
                             @endif
                             <h3 class="break-words text-xl font-bold text-slate-900">{{ $transportRoute->name }}</h3>
+                            <span class="rounded bg-brand-50 px-3 py-1 text-sm font-semibold text-brand-700">Coverage: {{ $transportRoute->coverage_label }}</span>
                         </div>
                         <ol class="public-route-stops" aria-label="Stops for {{ $transportRoute->name }}">
                             @foreach ($transportRoute->routeStops as $routeStop)

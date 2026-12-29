@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Models\Stop;
+use App\Models\PassType;
 use App\Models\TransportRoute;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -20,6 +21,7 @@ class TransportRouteRequest extends FormRequest
             'name' => ['required', 'string', 'max:255'],
             'code' => ['nullable', 'string', 'max:50', Rule::unique('transport_routes', 'code')->ignore($this->route('id'))],
             'status' => ['required', Rule::in(array_keys(TransportRoute::STATUSES))],
+            'coverage' => ['required', Rule::in(array_keys(PassType::COVERAGE_OPTIONS))],
             'stop_ids' => ['required', 'array', 'list', 'min:2'],
             'stop_ids.*' => ['required', function ($attribute, $value, $fail) {
                 if ($value !== 'new' && (! is_scalar($value) || ! ctype_digit((string) $value) || ! Stop::whereKey($value)->exists())) {

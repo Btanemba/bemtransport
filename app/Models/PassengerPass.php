@@ -26,6 +26,8 @@ class PassengerPass extends Model
         'paid_at',
         'starts_at',
         'expires_at',
+        'coverage',
+        'covered_routes',
     ];
 
     protected $attributes = [
@@ -40,6 +42,7 @@ class PassengerPass extends Model
             'paid_at' => 'datetime',
             'starts_at' => 'datetime',
             'expires_at' => 'datetime',
+            'covered_routes' => 'array',
         ];
     }
 
@@ -51,6 +54,20 @@ class PassengerPass extends Model
     public function passType()
     {
         return $this->belongsTo(PassType::class);
+    }
+
+    public function getCoverageLabelAttribute(): string
+    {
+        return PassType::COVERAGE_OPTIONS[$this->coverage] ?? 'Unspecified';
+    }
+
+    public function coversRoute(TransportRoute $route): bool
+    {
+        return match ($this->coverage) {
+            'city' => $route->coverage === 'city',
+            'county' => in_array($route->coverage, ['city', 'county'], true),
+            default => false,
+        };
     }
 
     public function isValid(): bool

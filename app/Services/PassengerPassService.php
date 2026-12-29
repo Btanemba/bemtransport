@@ -55,6 +55,7 @@ class PassengerPassService
             'amount' => $passType->price,
             'currency' => $passType->currency,
             'duration_minutes' => (int) $duration,
+            'coverage' => $passType->coverage,
             'paid_at' => null,
             'starts_at' => null,
             'expires_at' => null,
@@ -132,6 +133,9 @@ class PassengerPassService
 
             $passType = $this->availablePassType($passTypeId);
             $attributes = $this->pendingPurchaseAttributes($passType);
+            if ((int) $pass->pass_type_id === $passTypeId) {
+                unset($attributes['coverage']);
+            }
             if ($status === PassengerPass::STATUS_PAYMENT_FAILED) {
                 $attributes['status'] = PassengerPass::STATUS_PAYMENT_FAILED;
             }

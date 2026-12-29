@@ -238,7 +238,10 @@ class PassengerPassCrudController extends BaseCrudController
             ->where('is_active', true)
             ->where('code', '!=', 'CARD')
             ->orderBy('name')
-            ->pluck('name', 'id')
+            ->get()
+            ->mapWithKeys(fn ($passType) => [
+                $passType->id => $passType->name . ' — ' . $passType->coverage_label,
+            ])
             ->all();
     }
 

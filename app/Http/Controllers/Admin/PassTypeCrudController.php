@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Requests\PassTypeRequest;
 use App\Models\PassType;
 use Backpack\CRUD\app\Library\CrudPanel\CrudPanelFacade as CRUD;
+use Illuminate\Support\Facades\DB;
+use Prologue\Alerts\Facades\Alert;
 
 /**
  * Class PassTypeCrudController
@@ -58,6 +60,7 @@ class PassTypeCrudController extends BaseCrudController
         CRUD::column('price')->type('number')->decimals(2);
         CRUD::column('currency')->type('text');
         CRUD::column('duration_hours')->label('Duration (hours)')->type('number');
+        CRUD::column('coverage_label')->label('Coverage')->type('text')->orderable(false)->searchLogic(false);
         CRUD::column('is_active')->label('Active')->type('boolean');
         $this->crud->removeButton('create');
         $this->crud->removeButton('preview');
@@ -94,6 +97,12 @@ class PassTypeCrudController extends BaseCrudController
             ->wrapper(['class' => 'form-group col-md-4']);
         CRUD::field('duration_hours')->label('Duration (hours)')->type('number')->attributes(['min' => '1', 'step' => '1'])
             ->wrapper(['class' => 'form-group col-md-4']);
+        CRUD::field('coverage')->label('Coverage')->type('select_from_array')
+            ->options(PassType::COVERAGE_OPTIONS)->allows_null(true)
+            ->showAsterisk(true)
+            ->hint('Required for travel passes. City covers all city routes; County covers all city and county routes. Not applicable to the bus card fee.');
+        CRUD::field('coverage_required_script')->type('custom_html')
+            ->value(view('admin.pass-types.coverage-required')->render())->wrapper(false);
         CRUD::field('description')->type('textarea');
         CRUD::field('is_active')->label('Active')->type('checkbox')->default(true);
         CRUD::field('created_by')->type('text')->wrapper(['class' => 'form-group col-md-3']);
@@ -111,5 +120,42 @@ class PassTypeCrudController extends BaseCrudController
     protected function setupUpdateOperation()
     {
         $this->setupCreateOperation();
+    }
+
+    public function store()
+    {
+        return $this->savePassType(false);
+    }
+
+    public function update()
+    {
+        return $this->savePassType(true);
+    }
+
+    private function savePassType(bool $updating)
+    {
+        $this->crud->hasAccessOrFail($updating ? 'update' : 'create');
+        $request = $this->crud->validateRequest();
+        $this->crud->registerFieldEvents();
+        $input = $this->crud->getStrippedSaveRequest($request);
+        if ($request->input('code') === 'CARD') {
+            $input['coverage'] = null;
+        }
+
+        $item = DB::transaction(function () use ($updating, $input) {
+            if ($updating) {
+                PassType::whereKey($this->crud->getCurrentEntryId())->lockForUpdate()->firstOrFail();
+                $item = $this->crud->update($this->crud->getCurrentEntryId(), $input);
+            } else {
+                $item = $this->crud->create($input);
+            }
+            return $item;
+        });
+
+        $this->data['entry'] = $this->crud->entry = $item;
+        Alert::success(trans($updating ? 'backpack::crud.update_success' : 'backpack::crud.insert_success'))->flash();
+        $this->crud->setSaveAction();
+
+        return $this->crud->performSaveAction($item->getKey());
     }
 }

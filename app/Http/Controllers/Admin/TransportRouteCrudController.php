@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Requests\TransportRouteRequest;
+use App\Models\PassType;
 use App\Models\Stop;
 use App\Models\TransportRoute;
 use Backpack\CRUD\app\Library\CrudPanel\CrudPanelFacade as CRUD;
@@ -14,7 +15,9 @@ class TransportRouteCrudController extends BaseCrudController
     use \Backpack\CRUD\app\Http\Controllers\Operations\ListOperation;
     use \Backpack\CRUD\app\Http\Controllers\Operations\CreateOperation;
     use \Backpack\CRUD\app\Http\Controllers\Operations\UpdateOperation;
-    use \Backpack\CRUD\app\Http\Controllers\Operations\DeleteOperation;
+    use \Backpack\CRUD\app\Http\Controllers\Operations\DeleteOperation {
+        destroy as protected backpackDestroy;
+    }
     use \Backpack\CRUD\app\Http\Controllers\Operations\ShowOperation;
 
     public function setup()
@@ -41,6 +44,7 @@ class TransportRouteCrudController extends BaseCrudController
         CRUD::column('name');
         CRUD::column('code');
         CRUD::column('itinerary')->label('Stops')->type('text')->orderable(false)->searchLogic(false);
+        CRUD::column('coverage_label')->label('Coverage')->type('text')->orderable(false)->searchLogic(false);
         CRUD::column('status')->type('select_from_array')->options(TransportRoute::STATUSES);
          $this->crud->removeButton('preview');
         $this->crud->removeButton('update');
@@ -59,6 +63,9 @@ class TransportRouteCrudController extends BaseCrudController
         CRUD::setValidation(TransportRouteRequest::class);
         CRUD::field('name')->type('text');
         CRUD::field('code')->type('text');
+        CRUD::field('coverage')->label('Route coverage')->type('select_from_array')
+            ->options(PassType::COVERAGE_OPTIONS)->allows_null(true)
+            ->hint('City routes are covered by both City and County passes. County routes are covered by County passes.');
         CRUD::field('status')->type('select_from_array')->options(TransportRoute::STATUSES)->default('active');
         CRUD::field('stop_ids')->label('Stops')->type('route_stops')->stops(Stop::orderBy('name')->get());
         CRUD::field('schedule')->label('Departure schedule')->type('route_schedule');
@@ -77,6 +84,16 @@ class TransportRouteCrudController extends BaseCrudController
     public function update()
     {
         return $this->saveRoute(true);
+    }
+
+    public function destroy($id)
+    {
+        $this->crud->hasAccessOrFail('delete');
+        if (TransportRoute::findOrFail($id)->passTypes()->exists()) {
+            return response()->json(['message' => 'This route is used by a pass type and cannot be deleted.'], 409);
+        }
+
+        return $this->backpackDestroy($id);
     }
 
     private function saveRoute(bool $updating)

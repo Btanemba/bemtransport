@@ -38,6 +38,12 @@ Run `php artisan migrate` before using this feature.
 - Saving a new or existing active card for a passenger approves their pending request and records the card, administrator, and processing time in the same transaction. Existing unassigned cards can also be allocated through **Bus cards > Edit**.
 - Rejected requests stay in history; the passenger may submit a new request.
 
+## Travel pass coverage
+
+Run `php artisan migrate` before using this feature. In **Routes**, classify each whole route as City or County. A City pass covers all City routes; a County pass covers both City and County routes. A route that crosses the city boundary must be classified as County; this system cannot cover only its city section. Route additions and reclassifications apply to existing passes. Existing routes remain unspecified until reviewed, and are not covered until classified.
+
+Existing fares and issued passes without coverage remain unspecified. New passenger passes retain their fare's City or County coverage at purchase; changing the selected pass type on a pending purchase replaces it. Historical route selections remain stored but are no longer used for coverage, and routes referenced by them cannot be deleted. The `CARD` fee is not a travel pass and does not require coverage. Boarding enforcement is not yet implemented.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

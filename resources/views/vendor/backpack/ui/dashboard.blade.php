@@ -378,6 +378,10 @@
                         @if ($durationLabel)
                             <div class="travel-pass-type-sub">Unlimited travel &middot; {{ $durationLabel }}</div>
                         @endif
+                        <div class="travel-pass-type-sub">Coverage: {{ $pass->coverage_label }}</div>
+                        @if (isset(\App\Models\PassType::COVERAGE_DESCRIPTIONS[$pass->coverage]))
+                            <div class="travel-pass-type-sub">{{ \App\Models\PassType::COVERAGE_DESCRIPTIONS[$pass->coverage] }}</div>
+                        @endif
 
                         <div class="travel-pass-passenger">
                             <div>

@@ -19,7 +19,9 @@ Route::get('/services', function () {
 })->name('services');
 Route::get('/fees', function () {
 	return view('pages.fees', [
-		'passTypes' => PassType::where('is_active', true)->orderBy('duration_hours')->orderBy('name')->get(),
+		'passTypes' => PassType::where('is_active', true)->where('code', '!=', 'CARD')
+			->orderBy('duration_hours')->orderBy('name')->get(),
+		'cardFee' => PassType::where('is_active', true)->where('code', 'CARD')->first(),
 	]);
 })->name('fees');
 Route::get('/jobs', function () {

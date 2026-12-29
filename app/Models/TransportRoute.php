@@ -11,7 +11,12 @@ class TransportRoute extends Model
 
     public const STATUSES = ['active' => 'Active', 'inactive' => 'Inactive'];
 
-    protected $fillable = ['name', 'code', 'status'];
+    protected $fillable = ['name', 'code', 'status', 'coverage'];
+
+    public function getCoverageLabelAttribute(): string
+    {
+        return PassType::COVERAGE_OPTIONS[$this->coverage] ?? 'Unspecified';
+    }
 
     public function routeStops()
     {
@@ -21,6 +26,11 @@ class TransportRoute extends Model
     public function departures()
     {
         return $this->hasMany(RouteDeparture::class)->orderBy('departure_time');
+    }
+
+    public function passTypes()
+    {
+        return $this->belongsToMany(PassType::class, 'pass_type_routes');
     }
 
     public function getItineraryAttribute(): string

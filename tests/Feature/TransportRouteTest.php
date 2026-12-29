@@ -55,6 +55,7 @@ class TransportRouteTest extends TestCase
         $this->post(backpack_url('transport-route'), [
             'name' => 'Airport to Town',
             'status' => 'active',
+            'coverage' => 'city',
             'stop_ids' => [$existing, 'new', 'new'],
             'stop_names' => ['', 'Market', 'Town'],
         ])->assertSessionHasNoErrors();
@@ -87,12 +88,12 @@ class TransportRouteTest extends TestCase
         $start = DB::table('stops')->insertGetId(['name' => 'Airport']);
         $destination = DB::table('stops')->insertGetId(['name' => 'Town']);
         $this->post(backpack_url('transport-route'), [
-            'name' => 'Airport to Town', 'status' => 'active', 'stop_ids' => [$start, $destination],
+            'name' => 'Airport to Town', 'status' => 'active', 'coverage' => 'city', 'stop_ids' => [$start, $destination],
         ])->assertSessionHasNoErrors();
         $routeId = DB::table('transport_routes')->value('id');
 
         $this->put(backpack_url('transport-route/' . $routeId), [
-            'name' => 'Airport to Town', 'status' => 'active',
+            'name' => 'Airport to Town', 'status' => 'active', 'coverage' => 'city',
             'stop_ids' => [$start, 'new', $destination], 'stop_names' => ['', 'Market', ''],
         ])->assertSessionHasNoErrors();
 
@@ -114,6 +115,7 @@ class TransportRouteTest extends TestCase
             'name' => 'Airport route',
             'code' => 'AIR',
             'status' => 'active',
+            'coverage' => 'city',
             'stop_ids' => $stopIds,
         ])->assertSessionHasNoErrors();
 
@@ -138,7 +140,7 @@ class TransportRouteTest extends TestCase
         $stopId = DB::table('stops')->value('id');
         $destinationId = DB::table('stops')->insertGetId(['name' => 'Town']);
         $this->post(backpack_url('transport-route'), [
-            'name' => 'Airport route', 'status' => 'active', 'stop_ids' => [$stopId, $destinationId],
+            'name' => 'Airport route', 'status' => 'active', 'coverage' => 'city', 'stop_ids' => [$stopId, $destinationId],
         ])->assertSessionHasNoErrors();
         $routeId = DB::table('transport_routes')->value('id');
 
@@ -160,7 +162,7 @@ class TransportRouteTest extends TestCase
         }
         $stopIds = DB::table('stops')->orderBy('id')->pluck('id')->all();
         $this->post(backpack_url('transport-route'), [
-            'name' => 'Original', 'status' => 'active', 'stop_ids' => $stopIds,
+            'name' => 'Original', 'status' => 'active', 'coverage' => 'city', 'stop_ids' => $stopIds,
         ])->assertSessionHasNoErrors();
         $routeId = DB::table('transport_routes')->value('id');
 
@@ -168,7 +170,7 @@ class TransportRouteTest extends TestCase
             ->assertSee('Start')->assertSee('Middle')->assertSee('End');
         $reordered = [$stopIds[2], $stopIds[0], $stopIds[1]];
         $this->put(backpack_url('transport-route/' . $routeId), [
-            'name' => 'Updated', 'status' => 'inactive', 'stop_ids' => $reordered,
+            'name' => 'Updated', 'status' => 'inactive', 'coverage' => 'city', 'stop_ids' => $reordered,
         ])->assertSessionHasNoErrors();
 
         $this->assertSame($reordered, DB::table('route_stops')->where('transport_route_id', $routeId)
@@ -193,7 +195,7 @@ class TransportRouteTest extends TestCase
 
         $destinationId = DB::table('stops')->insertGetId(['name' => 'End']);
         $this->post(backpack_url('transport-route'), [
-            'name' => 'Valid', 'status' => 'active', 'stop_ids' => [$stopId, $destinationId],
+            'name' => 'Valid', 'status' => 'active', 'coverage' => 'city', 'stop_ids' => [$stopId, $destinationId],
         ])->assertSessionHasNoErrors();
         $routeId = DB::table('transport_routes')->value('id');
         $this->put(backpack_url('transport-route/' . $routeId), [
@@ -215,7 +217,7 @@ class TransportRouteTest extends TestCase
         $this->assertDatabaseCount('transport_routes', 0);
 
         $this->post(backpack_url('transport-route'), [
-            'name' => 'Valid', 'status' => 'active', 'stop_ids' => [$start, $destination],
+            'name' => 'Valid', 'status' => 'active', 'coverage' => 'city', 'stop_ids' => [$start, $destination],
         ])->assertSessionHasNoErrors();
         $routeId = DB::table('transport_routes')->value('id');
         $this->put(backpack_url('transport-route/' . $routeId), [
@@ -270,7 +272,7 @@ class TransportRouteTest extends TestCase
         $this->get(backpack_url('transport-route/create'))->assertOk()->assertSee('Monday–Saturday')->assertSee('Sunday');
 
         $this->post(backpack_url('transport-route'), [
-            'name' => 'Scheduled route', 'status' => 'active', 'stop_ids' => [$start, $end],
+            'name' => 'Scheduled route', 'status' => 'active', 'coverage' => 'city', 'stop_ids' => [$start, $end],
             'schedule' => [
                 'mon_sat' => ['status' => 'departures', 'times' => ['15:30', '08:00']],
                 'sunday' => ['status' => 'no_service', 'times' => []],
@@ -283,7 +285,7 @@ class TransportRouteTest extends TestCase
         $this->get(backpack_url('transport-route/' . $routeId . '/edit'))->assertOk()->assertSee('08:00')->assertSee('15:30');
 
         $this->put(backpack_url('transport-route/' . $routeId), [
-            'name' => 'Scheduled route', 'status' => 'active', 'stop_ids' => [$start, $end],
+            'name' => 'Scheduled route', 'status' => 'active', 'coverage' => 'city', 'stop_ids' => [$start, $end],
             'schedule' => [
                 'mon_sat' => ['status' => 'not_set', 'times' => []],
                 'sunday' => ['status' => 'departures', 'times' => ['10:15']],
@@ -300,7 +302,7 @@ class TransportRouteTest extends TestCase
         $start = DB::table('stops')->insertGetId(['name' => 'Start']);
         $end = DB::table('stops')->insertGetId(['name' => 'End']);
         $this->post(backpack_url('transport-route'), [
-            'name' => 'Original', 'status' => 'active', 'stop_ids' => [$start, $end],
+            'name' => 'Original', 'status' => 'active', 'coverage' => 'city', 'stop_ids' => [$start, $end],
             'schedule' => [
                 'mon_sat' => ['status' => 'departures', 'times' => ['08:00']],
                 'sunday' => ['status' => 'no_service'],
@@ -320,7 +322,7 @@ class TransportRouteTest extends TestCase
         $this->assertDatabaseHas('route_departures', ['transport_route_id' => $routeId, 'day_group' => 'sunday', 'departure_time' => null]);
 
         $this->put(backpack_url('transport-route/' . $routeId), [
-            'name' => 'Updated', 'status' => 'active', 'stop_ids' => [$start, $end],
+            'name' => 'Updated', 'status' => 'active', 'coverage' => 'city', 'stop_ids' => [$start, $end],
         ])->assertSessionHasNoErrors();
         $this->assertDatabaseCount('route_departures', 2);
     }

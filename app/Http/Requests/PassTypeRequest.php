@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\PassType;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -33,6 +34,7 @@ class PassTypeRequest extends FormRequest
             'duration_hours' => ['required', 'integer', 'min:1', 'max:4294967295'],
             'description' => ['nullable', 'string'],
             'is_active' => ['required', 'boolean'],
+            'coverage' => [Rule::requiredIf($this->input('code') !== 'CARD'), 'nullable', Rule::in(array_keys(PassType::COVERAGE_OPTIONS))],
         ];
     }
 
