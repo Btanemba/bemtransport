@@ -51,6 +51,22 @@ class JobsPageTest extends TestCase
             ->assertSee('There are no open positions at the moment.');
     }
 
+    public function test_long_postings_show_a_preview_and_keep_the_full_details_in_a_closed_disclosure(): void
+    {
+        $description = str_repeat('A', 200) . ' end of description';
+        $this->job(['description' => $description]);
+
+        $page = $this->get(route('jobs'))->assertOk()
+            ->assertSee('Read more')
+            ->assertSee(str_repeat('A', 180) . '...')
+            ->assertSee($description);
+
+        $this->assertMatchesRegularExpression(
+            '/<details class="jobs-list__expand"\s*>.*?<summary class="jobs-list__summary">.*?Read more.*?<\/summary>.*?end of description/s',
+            $page->getContent()
+        );
+    }
+
     public function test_validation_errors_and_confirmation_remain_with_the_relevant_job(): void
     {
         $job = $this->job();
@@ -66,10 +82,18 @@ class JobsPageTest extends TestCase
             ->assertSee('value="Test Applicant"', false)
             ->assertSee('open data-jobs-scroll', false);
         $this->assertSame(1, substr_count($page->getContent(), 'open data-jobs-scroll'));
+        $this->assertMatchesRegularExpression(
+            '/id="job-' . $job->id . '".*?<details class="jobs-list__expand"\s+open\s*>/s',
+            $page->getContent()
+        );
 
-        $this->withSession(['jobs_application_success' => $other->id])
+        $confirmation = $this->withSession(['jobs_application_success' => $other->id])
             ->get(route('jobs'))->assertOk()
             ->assertSee('your application for Mechanic has been received')
             ->assertDontSee('your application for Bus Driver has been received');
+        $this->assertMatchesRegularExpression(
+            '/id="job-' . $other->id . '".*?<details class="jobs-list__expand"\s+open\s*>/s',
+            $confirmation->getContent()
+        );
     }
 }

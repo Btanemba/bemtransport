@@ -37,26 +37,34 @@
         .jobs-list__title { margin-top: .5rem; color: #102b4b; font-size: clamp(1.7rem, 3vw, 2.25rem); font-weight: 700; letter-spacing: -.03em; }
         .jobs-list__intro { margin-top: .4rem; color: #52657b; line-height: 1.6; }
         .jobs-list__count { padding: .4rem .8rem; border: 1px solid #d8e4f0; border-radius: 9999px; background: #fff; color: #365a7d; font-size: .8rem; font-weight: 600; }
-        .jobs-list__item { min-width: 0; margin-top: 1rem; padding: 1.5rem; border: 1px solid #e0e9f2; border-radius: 1rem; background: #fff; box-shadow: 0 8px 28px rgba(15, 42, 75, .045); scroll-margin-top: 6rem; }
-        .jobs-list__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.25rem; }
-        .jobs-list__identity { display: flex; align-items: flex-start; gap: 1rem; min-width: 0; }
-        .jobs-list__icon { display: grid; flex: 0 0 2.75rem; width: 2.75rem; height: 2.75rem; place-items: center; border-radius: .75rem; background: #eaf2fb; color: #184b89; }
-        .jobs-list__icon svg, .jobs-list__meta svg, .jobs-list__deadline svg { width: 1.1rem; height: 1.1rem; flex-shrink: 0; }
+        .jobs-list__results { border: 1px solid #e0e9f2; border-radius: 1rem; background: #fff; box-shadow: 0 8px 28px rgba(15, 42, 75, .045); }
+        .jobs-list__item { min-width: 0; padding: 1.5rem; scroll-margin-top: 6rem; }
+        .jobs-list__item + .jobs-list__item { border-top: 1px solid #e0e9f2; }
+        .jobs-list__summary { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; cursor: pointer; list-style: none; }
+        .jobs-list__summary::-webkit-details-marker { display: none; }
+        .jobs-list__summary:focus-visible { outline: 3px solid #f59e0b; outline-offset: 6px; border-radius: .25rem; }
+        .jobs-list__summary-content { display: block; min-width: 0; overflow-wrap: anywhere; }
+        .jobs-list__summary-heading { display: block; }
+        .jobs-list__preview { display: block; max-width: 48rem; margin-top: .75rem; color: #52657b; font-size: .925rem; line-height: 1.65; }
+        .jobs-list__more { display: inline-flex; align-items: center; flex-shrink: 0; gap: .5rem; padding: .7rem 1rem; border-radius: .6rem; background: #eaf2fb; color: #184b89; font-size: .875rem; font-weight: 700; }
+        .jobs-list__summary:hover .jobs-list__more { background: #d9e6f6; }
+        .jobs-list__less-label, .jobs-list__expand[open] .jobs-list__more-label { display: none; }
+        .jobs-list__expand[open] .jobs-list__less-label { display: inline; }
+        .jobs-list__expand[open] .jobs-list__preview { display: none; }
+        .jobs-list__meta svg { width: 1.1rem; height: 1.1rem; flex-shrink: 0; }
         .jobs-list__details { min-width: 0; overflow-wrap: anywhere; }
-        .jobs-list__name { color: #102b4b; font-size: 1.3rem; font-weight: 700; letter-spacing: -.02em; }
+        .jobs-list__name { display: block; color: #102b4b; font-size: 1.3rem; font-weight: 700; letter-spacing: -.02em; }
         .jobs-list__meta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: .65rem; color: #52657b; font-size: .875rem; }
         .jobs-list__meta-item { display: inline-flex; align-items: center; gap: .35rem; min-width: 0; }
         .jobs-list__meta svg { color: #6684a2; }
         .jobs-list__badge { padding: .3rem .7rem; border-radius: 9999px; background: #eaf2fb; color: #184b89; font-size: .75rem; font-weight: 700; }
-        .jobs-list__aside { min-width: 0; overflow-wrap: anywhere; }
-        .jobs-list__salary-label { color: #64748b; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-        .jobs-list__salary { margin-top: .25rem; color: #102b4b; font-size: 1rem; font-weight: 700; }
+        .jobs-list__salary { color: #193958; font-weight: 700; }
         .jobs-list__description, .jobs-list__requirements { color: #42566e; line-height: 1.8; white-space: pre-line; }
         .jobs-list__description { margin-top: 1.5rem; }
         .jobs-list__requirements-box { margin-top: 1.25rem; padding: 1.15rem 1.25rem; border-left: 3px solid #f1b431; border-radius: 0 .65rem .65rem 0; background: #f7f9fc; }
         .jobs-list__requirements-title { color: #193958; font-size: .875rem; font-weight: 700; }
         .jobs-list__requirements { margin-top: .45rem; font-size: .925rem; }
-        .jobs-list__deadline { display: flex; align-items: center; gap: .5rem; margin-top: 1.25rem; color: #915009; font-size: .875rem; font-weight: 600; }
+        .jobs-list__deadline { color: #915009; font-weight: 600; }
         .jobs-apply { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid #eaf0f6; }
         .jobs-list__apply-toggle, .jobs-form__submit { display: inline-flex; align-items: center; gap: .65rem; padding: .8rem 1.2rem; border: 0; border-radius: .65rem; background: #184b89; color: #fff; font-size: .875rem; font-weight: 700; cursor: pointer; list-style: none; transition: background .15s ease; }
         .jobs-list__apply-toggle::-webkit-details-marker { display: none; }
@@ -73,12 +81,12 @@
         .jobs-form__error { margin-top: .375rem; color: #b91c1c; font-size: .8125rem; }
         .jobs-form__honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
         .jobs-list__success { margin-top: 1.5rem; padding: .875rem 1.25rem; border: 1px solid #bbf7d0; border-radius: .75rem; background: #f0fdf4; color: #15803d; font-size: .875rem; font-weight: 500; }
-        .jobs-list__empty { padding: 2.5rem; border: 1px solid #e0e9f2; border-radius: 1rem; background: #fff; color: #52657b; line-height: 1.7; text-align: center; }
+        .jobs-list__empty { padding: 2.5rem; color: #52657b; line-height: 1.7; text-align: center; }
         @media (min-width: 640px) {
             .jobs-hero { padding: 9rem 1.5rem 5rem; }
             .jobs-list { padding: 5rem 1.5rem 6rem; }
-            .jobs-list__item { padding: 2rem; }
-            .jobs-list__aside { text-align: right; }
+            .jobs-list__item { padding: 1.75rem 2rem; }
+            .jobs-list__summary { flex-direction: row; align-items: center; justify-content: space-between; gap: 2rem; }
             .jobs-form { padding: 1.75rem; }
         }
     </style>
@@ -103,39 +111,42 @@
                 <p class="jobs-list__count">{{ $jobPostings->count() }} {{ \Illuminate\Support\Str::plural('open position', $jobPostings->count()) }}</p>
             </div>
 
+            <div class="jobs-list__results">
             @forelse ($jobPostings as $jobPosting)
                 @php
                     $formHasErrors = $errors->any() && (string) old('job_posting_id') === (string) $jobPosting->id;
                     $wasSubmitted = (string) session('jobs_application_success') === (string) $jobPosting->id;
                 @endphp
                 <article class="jobs-list__item" id="job-{{ $jobPosting->id }}">
-                    <div class="jobs-list__details">
-                        <div class="jobs-list__top">
-                            <div class="jobs-list__identity">
-                                <span class="jobs-list__icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"></path></svg>
+                    <details class="jobs-list__expand" @if ($formHasErrors || $wasSubmitted) open @endif>
+                        <summary class="jobs-list__summary">
+                            <span class="jobs-list__summary-content">
+                                <span class="jobs-list__name" role="heading" aria-level="3">{{ $jobPosting->title }}</span>
+                                <span class="jobs-list__meta">
+                                    @if ($jobPosting->department)
+                                        <span class="jobs-list__meta-item">{{ $jobPosting->department }}</span>
+                                    @endif
+                                    <span class="jobs-list__meta-item">
+                                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+                                        {{ $jobPosting->location }}
+                                    </span>
+                                    <span class="jobs-list__badge">{{ $jobPosting->employment_type_label }}</span>
+                                    @if ($jobPosting->salary_range)
+                                        <span class="jobs-list__salary">{{ $jobPosting->salary_range }}</span>
+                                    @endif
+                                    @if ($jobPosting->closes_at)
+                                        <span class="jobs-list__deadline">Apply by {{ $jobPosting->closes_at->format('j F Y') }}</span>
+                                    @endif
                                 </span>
-                                <div class="jobs-list__details">
-                                    <h3 class="jobs-list__name">{{ $jobPosting->title }}</h3>
-                                    <div class="jobs-list__meta">
-                                        @if ($jobPosting->department)
-                                            <span class="jobs-list__meta-item">{{ $jobPosting->department }}</span>
-                                        @endif
-                                        <span class="jobs-list__meta-item">
-                                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
-                                            {{ $jobPosting->location }}
-                                        </span>
-                                        <span class="jobs-list__badge">{{ $jobPosting->employment_type_label }}</span>
-                                    </div>
-                                </div>
-                            </div>
-                            @if ($jobPosting->salary_range)
-                                <div class="jobs-list__aside">
-                                    <p class="jobs-list__salary-label">Salary</p>
-                                    <p class="jobs-list__salary">{{ $jobPosting->salary_range }}</p>
-                                </div>
-                            @endif
-                        </div>
+                                <span class="jobs-list__preview">{{ \Illuminate\Support\Str::limit(\Illuminate\Support\Str::squish($jobPosting->description), 180) }}</span>
+                            </span>
+                            <span class="jobs-list__more">
+                                <span class="jobs-list__more-label">Read more</span>
+                                <span class="jobs-list__less-label">Show less</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </span>
+                        </summary>
+                        <div class="jobs-list__details">
                         <p class="jobs-list__description">{{ $jobPosting->description }}</p>
                         @if ($jobPosting->requirements)
                             <div class="jobs-list__requirements-box">
@@ -143,13 +154,6 @@
                                 <p class="jobs-list__requirements">{{ $jobPosting->requirements }}</p>
                             </div>
                         @endif
-                        @if ($jobPosting->closes_at)
-                            <p class="jobs-list__deadline">
-                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M7 3v4M17 3v4M3 10h18"></path></svg>
-                                Apply by {{ $jobPosting->closes_at->format('j F Y') }}
-                            </p>
-                        @endif
-
                         @if ($wasSubmitted)
                             <p class="jobs-list__success" data-jobs-scroll>
                                 Thank you — your application for {{ $jobPosting->title }} has been received. We will be in touch.
@@ -209,11 +213,13 @@
                                 </form>
                             </details>
                         @endif
-                    </div>
+                        </div>
+                    </details>
                 </article>
             @empty
                 <p class="jobs-list__empty">There are no open positions at the moment. Please check back soon.</p>
             @endforelse
+            </div>
         </div>
     </section>
 
