@@ -199,10 +199,13 @@ class PersonCrudController extends BaseCrudController
             ->value(view('admin.person-identification', compact('identificationType'))->render())
             ->wrapper(['class' => 'col-12'])->tab('General Info');
         CRUD::field('national_id')->label('National ID')->type('text')
+            ->showAsterisk(true)
             ->wrapper(['class' => 'form-group col-md-6', 'style' => $identificationType === 'national_id' ? '' : 'display: none'])->tab('General Info');
         CRUD::field('passport_number')->type('text')
+            ->showAsterisk(true)
             ->wrapper(['class' => 'form-group col-md-6', 'style' => $identificationType === 'passport_number' ? '' : 'display: none'])->tab('General Info');
         CRUD::field('id_document')->label('ID document')->type('person_document')
+            ->showAsterisk(true)
             ->withFiles([
             'uploader' => \Backpack\CRUD\app\Library\Uploaders\SingleFile::class,
                 'disk' => 'local',

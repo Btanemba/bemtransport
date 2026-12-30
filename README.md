@@ -23,6 +23,8 @@ Run `php artisan migrate` before using this feature. Existing and administrator-
 
 Administrators can select **Review account** in People to inspect the passenger's ID or passport number and open the uploaded identification document. They can approve the account, request more information, ask the passenger to visit the office, or reject the application, with an optional message. Status changes are emailed to the passenger; configure mail delivery to enable notifications. Passengers asked for more information can update their profile, which returns the account to pending review. Only approved passengers can access dashboard services and request a bus card.
 
+Person profiles require the number matching the selected identification type (National ID or Passport) and an ID document (PDF or image, up to 10 MB). An existing ID document can be retained when editing; removing it requires a replacement.
+
 Deleting a person also deletes their linked user account after running `php artisan migrate`. Existing deletion restrictions for related records still apply. Previously unlinked user accounts are not automatically removed.
 
 ## Bus card requests

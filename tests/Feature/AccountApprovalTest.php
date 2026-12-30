@@ -13,11 +13,66 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class AccountApprovalTest extends TestCase
 {
     use RefreshDatabase;
+
+    public static function identificationTypes(): array
+    {
+        return [
+            'national ID' => ['national_id'],
+            'passport' => ['passport_number'],
+        ];
+    }
+
+    #[DataProvider('identificationTypes')]
+    public function test_selected_identification_requires_its_number_and_document(string $type): void
+    {
+        $admin = $this->userWithRole('ADM', Person::STATUS_APPROVED);
+        $user = $this->userWithRole();
+
+        $this->actingAs($admin, 'backpack')
+            ->from(backpack_url('person/create'))
+            ->post(backpack_url('person'), [
+                'identification_type' => $type,
+                'bem_role_id' => $user->person->bemRoles()->firstOrFail()->id,
+            ])
+            ->assertSessionHasErrors([$type, 'id_document'])
+            ->assertSessionDoesntHaveErrors($type === 'national_id' ? 'passport_number' : 'national_id');
+    }
+
+    #[DataProvider('identificationTypes')]
+    public function test_identification_document_can_be_uploaded_retained_but_not_removed(string $type): void
+    {
+        Storage::fake('local');
+        $admin = $this->userWithRole('ADM', Person::STATUS_APPROVED);
+        $user = $this->userWithRole();
+        $data = $this->profileData($user->person->bemRoles()->firstOrFail()->id);
+        $data['identification_type'] = $type;
+        unset($data['national_id']);
+        $data[$type] = 'IDENTITY-123';
+        $url = route('person.update', $user->person_id);
+
+        $this->actingAs($admin, 'backpack')->put($url, $data)
+            ->assertSessionDoesntHaveErrors()
+            ->assertRedirect();
+
+        $document = $user->person->fresh()->id_document;
+        $this->assertNotEmpty($document);
+        Storage::disk('local')->assertExists($document);
+
+        unset($data['id_document'], $data['profile_photo']);
+        $this->put($url, $data)->assertSessionDoesntHaveErrors()->assertRedirect();
+        $this->assertSame($document, $user->person->fresh()->id_document);
+
+        $this->put($url, [...$data, 'id_document' => ''])
+            ->assertSessionHasErrors('id_document');
+        $this->assertSame($document, $user->person->fresh()->id_document);
+        Storage::disk('local')->assertExists($document);
+    }
 
     public function test_deleting_a_person_also_deletes_only_their_linked_user(): void
     {
@@ -106,7 +161,10 @@ class AccountApprovalTest extends TestCase
             'county' => 'Montserrado',
             'identification_type' => 'national_id',
             'national_id' => 'NATIONAL-123',
-            'profile_photo' => UploadedFile::fake()->image('photo.jpg'),
+            'id_document' => UploadedFile::fake()->create('identity.pdf', 10, 'application/pdf'),
+            'profile_photo' => UploadedFile::fake()->createWithContent('photo.png', base64_decode(
+                'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII='
+            )),
             'bem_role_id' => $roleId,
             '_save_action' => 'save_and_back',
         ];

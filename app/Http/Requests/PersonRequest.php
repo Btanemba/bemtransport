@@ -44,7 +44,7 @@ class PersonRequest extends FormRequest
         $rules['identification_type'] = 'required|in:national_id,passport_number';
         $rules['passport_number'] = 'nullable|required_if:identification_type,passport_number|string|max:255|unique:persons,passport_number,' . $this->route('id');
         $rules['national_id'] = 'nullable|required_if:identification_type,national_id|string|max:255|unique:persons,national_id,' . $this->route('id');
-        $rules['id_document'] = ValidUpload::field('nullable')->file('file|mimes:pdf,jpg,jpeg,png,gif,webp|max:10240');
+        $rules['id_document'] = ValidUpload::field('required')->file('file|mimes:pdf,jpg,jpeg,png,gif,webp|max:10240');
         $rules['profile_photo'] = ValidUpload::field('required')->file('image|mimes:jpg,jpeg,png,gif,webp|max:5120');
         $rules['first_name'] = 'required|string|max:255';
         $rules['last_name'] = 'required|string|max:255';
