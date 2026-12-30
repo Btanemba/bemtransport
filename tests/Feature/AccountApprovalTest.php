@@ -3,9 +3,12 @@
 namespace Tests\Feature;
 
 use App\Models\BemRole;
+use App\Models\PassType;
+use App\Models\PassengerPass;
 use App\Models\Person;
 use App\Models\User;
 use App\Notifications\AccountStatusUpdated;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Notification;
@@ -15,6 +18,65 @@ use Tests\TestCase;
 class AccountApprovalTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_deleting_a_person_also_deletes_only_their_linked_user(): void
+    {
+        $admin = $this->userWithRole('ADM', Person::STATUS_APPROVED);
+        $user = $this->userWithRole();
+        $unlinkedUser = User::factory()->create(['person_id' => null]);
+
+        $this->actingAs($admin, 'backpack')
+            ->delete(backpack_url('person/' . $user->person_id))
+            ->assertOk();
+
+        $this->assertDatabaseMissing('persons', ['id' => $user->person_id]);
+        $this->assertDatabaseMissing('users', ['id' => $user->id]);
+        $this->assertDatabaseHas('users', ['id' => $admin->id, 'person_id' => $admin->person_id]);
+        $this->assertDatabaseHas('users', ['id' => $unlinkedUser->id, 'person_id' => null]);
+    }
+
+    public function test_a_person_without_a_user_can_still_be_deleted(): void
+    {
+        $person = Person::create([
+            'first_name' => 'Passenger',
+            'last_name' => 'Rider',
+            'phone' => '0770000001',
+        ]);
+
+        $person->delete();
+
+        $this->assertDatabaseMissing('persons', ['id' => $person->id]);
+    }
+
+    public function test_a_blocked_person_deletion_preserves_the_linked_user(): void
+    {
+        $user = $this->userWithRole();
+        $passType = PassType::create([
+            'name' => 'Daily pass',
+            'code' => 'DAY',
+            'price' => '5.00',
+            'currency' => 'USD',
+            'duration_hours' => 24,
+            'is_active' => true,
+        ]);
+        PassengerPass::create([
+            'person_id' => $user->person_id,
+            'pass_type_id' => $passType->id,
+            'status' => PassengerPass::STATUS_PENDING_PAYMENT,
+            'amount' => '5.00',
+            'currency' => 'USD',
+            'duration_minutes' => 1440,
+        ]);
+
+        $this->expectException(QueryException::class);
+
+        try {
+            $user->person->delete();
+        } finally {
+            $this->assertDatabaseHas('persons', ['id' => $user->person_id]);
+            $this->assertDatabaseHas('users', ['id' => $user->id, 'person_id' => $user->person_id]);
+        }
+    }
 
     private function userWithRole(string $code = 'PSG', string $accountStatus = Person::STATUS_PENDING): User
     {

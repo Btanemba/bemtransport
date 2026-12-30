@@ -25,11 +25,13 @@ class ExampleTest extends TestCase
         $response->assertSee('<link rel="apple-touch-icon" href="'.asset('images/apple-touch-icon.png').'?v='.filemtime(public_path('images/apple-touch-icon.png')).'">', false);
     }
 
-    public function test_public_navigation_shows_staff_portal_to_guests(): void
+    public function test_public_navigation_shows_member_login_to_guests(): void
     {
         $response = $this->get(route('home'))->assertOk();
 
         $this->assertSame(2, substr_count($response->getContent(), 'href="'.backpack_url('login').'"'));
+        $this->assertSame(2, substr_count($response->getContent(), '>Member Login</a>'));
+        $response->assertDontSee('Member Portal');
         $response->assertDontSee('href="'.route('backpack.dashboard').'"', false);
     }
 

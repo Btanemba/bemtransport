@@ -97,3 +97,46 @@
     </section>
 </div>
 @endsection
+
+@push('after_scripts')
+    <script>
+        let cardRequestConfirmationOpen = false;
+
+        document.addEventListener('submit', function (event) {
+            const form = event.target;
+            if (!(form instanceof HTMLFormElement) || !form.matches('.js-reject-card-request-form')) return;
+
+            event.preventDefault();
+            if (cardRequestConfirmationOpen) return;
+
+            const error = form.querySelector('.reject-card-request-error');
+            if (typeof swal !== 'function') {
+                error.hidden = false;
+                console.error('The card request rejection confirmation dialog could not be loaded.');
+                return;
+            }
+
+            cardRequestConfirmationOpen = true;
+            swal({
+                title: 'Reject this bus card request?',
+                text: 'This action cannot be undone.',
+                icon: 'warning',
+                buttons: {
+                    cancel: 'Cancel',
+                    confirm: 'Reject request'
+                },
+                dangerMode: true
+            }).then(function (confirmed) {
+                if (confirmed) {
+                    HTMLFormElement.prototype.submit.call(form);
+                } else {
+                    cardRequestConfirmationOpen = false;
+                }
+            }).catch(function (error) {
+                cardRequestConfirmationOpen = false;
+                form.querySelector('.reject-card-request-error').hidden = false;
+                console.error('The card request rejection confirmation dialog failed.', error);
+            });
+        });
+    </script>
+@endpush

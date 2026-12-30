@@ -161,7 +161,7 @@ class PassengerPassCrudController extends BaseCrudController
     {
         CRUD::setValidation(PassengerPassRequest::class);
         CRUD::field('person_id')->label('Passenger')->type('select_from_array')
-            ->options($this->passengerOptions());
+            ->options($this->passengerOptions())->allows_null(true);
         CRUD::field('pass_type_id')->label('Travel pass')->type('select_from_array')
             ->options($this->passTypeOptions());
     }
